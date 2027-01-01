@@ -1,0 +1,17 @@
+{
+ "id": "S9",
+ "name": "窄屏布局溢出（800px 横向滚动）",
+ "description": "800px 断点下 #kpi-panel 强制 min-width:1200px，窄屏出现横向溢出。",
+ "expected_overall": "FAIL",
+ "must_fail": ["V11"],
+ "must_pass": ["V01", "V04", "V05", "V06", "V10", "F01", "S01"],
+ "patches": [
+  {
+   "file": "css/style.css",
+   "find": "  #kpi-panel { grid-template-columns: repeat(2, 1fr); }",
+   "replace": "  #kpi-panel { grid-template-columns: repeat(2, 1fr); min-width: 1200px; }"
+  }
+ ],
+ "files": {},
+ "delete": []
+}
