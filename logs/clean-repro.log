@@ -1,0 +1,29 @@
+# clean-repro: fresh copy of package -> clean_copy (files=70)
+$ python tools/gen_assets.py --check   # rc=0 0.1s
+  GEN_ASSETS_CHECK OK: funnel-data.json (4000 records, 363766 bytes) and js/data.js in sync
+$ node tests/engine.test.js   # rc=0 0.1s
+  ok   - data: 4000 records
+  ok   - data: ids sequential C-000001..C-004000
+  ok   - data: hired + rejected + active = 4000, stage<5 => rejected xor active
+  ok   - default snapshot: 6 stages, monotone non-increasing counts
+  ok   - default snapshot: KPI hired equals stages[5].count
+  ok   - default snapshot: convText format
+  ok   - default snapshot: trends 12 months, sum = applied
+  ok   - default snapshot: channels 5, fixed order, sum over channels = applied
+  ok   - default snapshot: table sorted by id asc, 50 rows, total 4000
+  ok   - snapshot is a fresh object each call (no aliasing)
+  ok   - department filter: 研发 only, applied < 4000 and > 0
+  ok   - month filter [3,6] sums trends[2..5] to applied
+  ok   - channel filter referral: applied > 0
+  ok   - empty departments: applied 0, conv null, kpis null-safe
+  ... (24 lines total)
+$ python verifier/run_verifier.py --target solution/reference --out _clean_report.json   # rc=0 7.3s
+  summary: {"passed": 60, "total": 60, "overall": "PASS"}
+  groups:  {"Q": {"passed": 28, "total": 28}, "V": {"passed": 14, "total": 14}, "F": {"passed": 12, "total": 12}, "S": {"passed": 6, "total": 6}}
+$ python tools/check_package.py --no-write   # rc=0 0.1s
+  [1. task] 7/7 checks passed
+  [2. solution] 8/8 checks passed
+  [3. verification] 11/11 checks passed
+  [4. provenance] 8/8 checks passed
+  4/4 parts present
+# clean-repro: OK (rc_all=0)
