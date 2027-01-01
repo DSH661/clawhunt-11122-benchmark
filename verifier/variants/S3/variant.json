@@ -1,0 +1,17 @@
+{
+ "id": "S3",
+ "name": "舍入精度错误（r3 降为 2 位小数）",
+ "description": "r3 用 floor(v*100+0.5)/100，违反 FUNNEL_SPEC §0 的 3 位小数零容差约定。",
+ "expected_overall": "FAIL",
+ "must_fail": ["Q01", "Q02", "Q04", "Q15"],
+ "must_pass": ["Q20", "Q23", "Q25", "V01", "F01", "F02", "S01", "S02"],
+ "patches": [
+  {
+   "file": "js/engine.js",
+   "find": "    return Math.floor(v * 1000 + 0.5) / 1000;",
+   "replace": "    return Math.floor(v * 100 + 0.5) / 100;"
+  }
+ ],
+ "files": {},
+ "delete": []
+}
