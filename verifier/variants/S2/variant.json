@@ -1,0 +1,17 @@
+{
+ "id": "S2",
+ "name": "阶段人数算成精确分布（偷懒：非累计口径）",
+ "description": "stageCounts 只统计 stage === i 的记录，而非 stage >= i；漏斗人数与 KPI 恒等全部错位。",
+ "expected_overall": "FAIL",
+ "must_fail": ["Q01", "Q21", "V02"],
+ "must_pass": ["Q20", "Q23", "Q25", "V01", "S02", "S03"],
+ "patches": [
+  {
+   "file": "js/engine.js",
+   "find": "      for (var j = 0; j <= s; j++) counts[j]++;",
+   "replace": "      counts[s]++;"
+  }
+ ],
+ "files": {},
+ "delete": []
+}
