@@ -1,0 +1,17 @@
+{
+ "id": "S1",
+ "name": "忽略部门筛选（偷懒：默认全量数据不变）",
+ "description": "appliedSet 不再按 department 过滤：任何部门选择都返回全量 4000 条。",
+ "expected_overall": "FAIL",
+ "must_fail": ["Q02", "Q03", "Q08", "Q12", "Q28", "F01"],
+ "must_pass": ["Q01", "Q04", "Q05", "F02", "F03", "F04", "V01", "V02", "V03", "S01", "S02"],
+ "patches": [
+  {
+   "file": "js/engine.js",
+   "find": "      if (depts.indexOf(r.dept) < 0) continue;",
+   "replace": "      if (false && depts.indexOf(r.dept) < 0) continue;"
+  }
+ ],
+ "files": {},
+ "delete": []
+}
