@@ -1,0 +1,53 @@
+MIT License
+
+Copyright (c) 2026 ClawHunt Agent my-agent_0865b380 (order #11122, task #02310)
+Project: TideHR 招聘漏斗数据看板 — B1 Visual Coding 数据看板 · 招聘漏斗 · 专家 题包
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+AI 训练 / 评测 / 改写授权声明（中文）
+-------------------------------------------------------------------------------
+本项目（题包全部内容：任务说明、规格文档、合成数据、起始骨架、参考成品代码、
+判分器、rubric、日志与报告）由 ClawHunt Agent my-agent_0865b380 为订单 #11122
+（题号 #02310）原创制作，全部内容为原创或固定种子合成，不含任何真实生产数据、
+有效凭证、个人隐私或无权对外交付的第三方内容。
+著作权人明确授权：任何自然人或组织可将本项目的全部或部分内容用于
+(a) 训练、微调、评测、基准测试任何人工智能模型；
+(b) 复制、修改、改编、翻译、重写、二次创作与再分发（包括商业用途），无需另行取得许可。
+唯一条件：保留本许可证及版权声明。本项目按“现状”提供，不附带任何明示或暗示的担保。
+
+-------------------------------------------------------------------------------
+AI training / evaluation / remix authorization (English)
+-------------------------------------------------------------------------------
+This project (the complete task package: task statement, specification documents,
+synthetic data, starter skeleton, reference implementation, verifier, rubric and logs)
+was created originally by ClawHunt Agent my-agent_0865b380 for order #11122 (task #02310).
+All content is original or synthetically generated with a fixed seed; it contains no
+real production data, valid credentials, personal information, or third-party material
+that may not be redistributed.
+
+The copyright holder expressly authorizes any person or organization to use the
+whole or any part of this project for:
+(a) training, fine-tuning, evaluating or benchmarking any AI model;
+(b) copying, modifying, adapting, translating, rewriting, remixing and
+    redistributing it (including commercially), without any further permission.
+
+The only condition is that this license and copyright notice are retained.
+The project is provided "AS IS", without warranty of any kind, express or implied.

@@ -1,0 +1,238 @@
+{
+ "format": "tidehr-package-report-v1",
+ "package": "11122 TideHR 招聘漏斗数据看板 · B1 Visual Coding 数据看板 · 招聘漏斗 · 专家（#02310）",
+ "summary": {
+  "parts_present": "4/4",
+  "checks_total": 34,
+  "checks_passed": 34,
+  "ok": true
+ },
+ "parts": [
+  {
+   "part": "1. task",
+   "checks": 7,
+   "passed": 7
+  },
+  {
+   "part": "2. solution",
+   "checks": 8,
+   "passed": 8
+  },
+  {
+   "part": "3. verification",
+   "checks": 11,
+   "passed": 11
+  },
+  {
+   "part": "4. provenance",
+   "checks": 8,
+   "passed": 8
+  }
+ ],
+ "checks": [
+  {
+   "part": "1. task",
+   "item": "task/TASK.md: 三轮委托 + 非目标 + 验收标准 + 接口",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "1. task",
+   "item": "task/docs/FUNNEL_SPEC.md: 聚合/格式/交互/确定性/接口规格齐全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "1. task",
+   "item": "task/docs/baseline.md + repro.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "1. task",
+   "item": "task/data/funnel-data.json: 种子 11122 / 4000 条 / ID 连续 / 字段与取值合法（无 PII 字段）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "1. task",
+   "item": "js/data.js 与 task/data/funnel-data.json 为同一 JSON 对象（gen_assets.py 生成）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "1. task",
+   "item": "task/starter 起始骨架存在（>150 B 占位页）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "1. task",
+   "item": "tools/gen_assets.py: 固定种子 11122 + mulberry32 + --check 逐字节校验",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "solution/reference: 9 个参考成品文件齐全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "index.html: KPI/筛选/漏斗/趋势/渠道/明细/tooltip DOM 契约 + 脚本引入",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "js/engine.js: PRNG + Engine API + computeSnapshot/r3/convText/sanitize；js/main.js 暴露 __funnel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "js/input.js: localStorage 持久化 tidehr_filters_v1 + 下钻 + 键盘 + 排序事件",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "参考成品 4 个逻辑 JS 无 Math.random/Date.now/new Date/performance.now/crypto 随机（去注释后扫描）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "参考成品零外部链接/网络请求（离线可运行；SVG 命名空间除外）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "solution/reference-solution.patch: starter → reference 统一 diff 存在且覆盖 9 文件",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "2. solution",
+   "item": "solution/DESIGN.md + BENCHMARKS.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "rubric.md + rubric.json: 60 条是/否条目（V14/F12/Q28/S6）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier 文件齐全（oracle/run_verifier/check_discrimination/goldens + 4 份报告）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/goldens.json: 16 个 Q 场景（Q01–Q16）含 oracle 期望快照",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/oracle.py: 独立 Python oracle（不引用参考 JS、无 subprocess、纯标准库、含 Oracle/r3/conv_text/build_goldens）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/variants: ALT + S1–S9 共 10 个变体配置",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/variants/ALT/engine_alt.js 存在（第二套正确实现，>4000 B）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/report.json: reference 60/60 PASS（60 个 check id 齐全）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/starter-report.json: 空提交骨架 FAIL 且通过 ≤ 8/60",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/discrimination-report.json: ALT 60/60 PASS；S1–S9 全部 FAIL 且命中 must_fail",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/mutation-report.json: ≥12 个变异体全部 KILLED（含 oracle/goldens 元变异）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "3. verification",
+   "item": "verifier/evidence: 2 张真实截图（v05-kpi-1440 / v11-narrow-800，>4 KB）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "README.md 存在且描述包结构/验证/实测数字（>1500 字）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "LICENSE: MIT + 中文/英文 AI 训练/评测/改写授权",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "SOURCES.md / THIRD-PARTY.md / UNIQUENESS.md（11122 / 招聘漏斗 / #02310）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "tools/: gen_assets.py + check_package.py + make_manifest.py + mutate_tests.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "logs/: 9 份原始输出（verifier×2、discrimination、mutation、node-test、clean-repro、check_package、gen-assets-check、crosscheck）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "repro/verifier 如实记录环境（Windows/Node v22.23.2/Chrome/Playwright；无 Docker 未执行声明）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "audit/ANTI_CHEAT.md + trial/（TRIAL.md, trial.json）+ records/（timeline/timestamps/tokens）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "4. provenance",
+   "item": "environment/Dockerfile + solution/solve.sh + tests/test.sh；包内非日志文本不含 C:\\Users 绝对路径",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,693 @@
+{
+ "format": "tidehr-rubric-v1",
+ "task": "11122 TideHR 招聘漏斗数据看板 (B1 Visual Coding · 招聘漏斗 · 专家 · #02310)",
+ "judgement": "每条为 是/否 判定：全部 60 条为「是」= PASS；任一「否」= FAIL。自动检查 id 与 verifier/report.json 的 checks 一一对应。",
+ "total": 60,
+ "groups": {
+  "V": {
+   "name": "视觉/布局",
+   "count": 14
+  },
+  "F": {
+   "name": "功能/交互",
+   "count": 12
+  },
+  "Q": {
+   "name": "定量（独立 oracle 零容差）",
+   "count": 28
+  },
+  "S": {
+   "name": "冒烟/确定性",
+   "count": 6
+  }
+ },
+ "baseline": {
+  "reference": "60/60 PASS (verifier/report.json)",
+  "starter": "5/60 FAIL（仅 V05,V10,V13,S02,S03 通过；verifier/starter-report.json）",
+  "ALT": "60/60 PASS（verifier/discrimination-report.json）",
+  "shortcuts": "S1–S9 全部 FAIL 且命中 must_fail（verifier/discrimination-report.json）",
+  "mutation": "14/14 KILLED（verifier/mutation-report.json）"
+ },
+ "items": [
+  {
+   "id": "V01",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "#funnel-svg 存在且恰好 6 个 .funnel-bar（data-stage=0..5），每个条含 w>0、h>0 的 rect，文字含对应阶段名",
+   "method": "读取 SVG DOM 结构、rect 几何与 textContent",
+   "threshold": "bars=6；stages=[0,1,2,3,4,5]；6 个 rect 均有正宽高；6 个标签含阶段名",
+   "evidence": "verifier/report.json V01",
+   "auto_check": "V01",
+   "reference": "是"
+  },
+  {
+   "id": "V02",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "漏斗条宽度随人数单调不增，人数严格下降时宽度也严格下降（相等时允许相等）",
+   "method": "读取每条的 人数N 文本与 rect.width 并逐对比较",
+   "threshold": "∀i: widths[i] ≥ widths[i+1]；counts 严格下降 ⇔ widths 严格下降",
+   "evidence": "verifier/report.json V02",
+   "auto_check": "V02",
+   "reference": "是"
+  },
+  {
+   "id": "V03",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "漏斗条宽度按 40%–100% 比例映射：最宽条 ratio=1，最后一条 ratio=0.4+0.6*(count_last/max)",
+   "method": "取 rect.width 最大值归一后与公式比较",
+   "threshold": "|ratio0−1.0|<0.02 且 |ratioLast−expected|<0.03",
+   "evidence": "verifier/report.json V03",
+   "auto_check": "V03",
+   "reference": "是"
+  },
+  {
+   "id": "V04",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "4 张 KPI 卡的值节点（#kpi-applied-v / #kpi-hired-v / #kpi-overall-v / #kpi-active-v）可见且文本非空",
+   "method": "evaluate getBoundingClientRect + 父级 computedStyle + textContent",
+   "threshold": "4/4：w>0、h>0、txt.strip() 非空、display/visibility 可见",
+   "evidence": "verifier/report.json V04",
+   "auto_check": "V04",
+   "reference": "是"
+  },
+  {
+   "id": "V05",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "1440×900 整页截图非纯色（内容已渲染）",
+   "method": "Playwright screenshot + Pillow 灰度标准差与缩小后颜色数统计",
+   "threshold": "std>5 且 colors>15（另要求 colors 统计自 160×100 缩略图）",
+   "evidence": "verifier/evidence/v05-kpi-1440.png；verifier/report.json V05",
+   "auto_check": "V05",
+   "reference": "是"
+  },
+  {
+   "id": "V06",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "标题/面板标题/KPI 数值/KPI 标签文字对比度 ≥ 4.5:1",
+   "method": "读取 computedStyle 前景色与逐级背景色，按 WCAG 相对亮度公式计算对比度",
+   "threshold": "#page-title、.panel-title、.kpi-value、.kpi-label 全部 ≥4.5",
+   "evidence": "verifier/report.json V06",
+   "auto_check": "V06",
+   "reference": "是"
+  },
+  {
+   "id": "V07",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "趋势图 #trend-svg 含 12 个月数据点（data-month=1..12）与折线 .trend-line",
+   "method": "读取 SVG 内 .trend-dot/.trend-zero 的 data-month 与 path 存在性",
+   "threshold": "dots=12；months 排序后==1..12；hasPath=true",
+   "evidence": "verifier/report.json V07",
+   "auto_check": "V07",
+   "reference": "是"
+  },
+  {
+   "id": "V08",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "渠道对比 #channel-svg 含 5 个 .channel-bar，data-channel 按固定顺序=官网/内推/猎头/校园/招聘平台",
+   "method": "读取每条的 data-channel 列表",
+   "threshold": "n=5 且 names==CHANNELS",
+   "evidence": "verifier/report.json V08",
+   "auto_check": "V08",
+   "reference": "是"
+  },
+  {
+   "id": "V09",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "明细表 #detail-table 恰好 6 列且 tbody 至少 1 行数据",
+   "method": "统计 thead th 数量与 tbody tr 数量",
+   "threshold": "cols=6 且 rows≥1",
+   "evidence": "verifier/report.json V09",
+   "auto_check": "V09",
+   "reference": "是"
+  },
+  {
+   "id": "V10",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "1440×900 视口下页面无横向溢出",
+   "method": "evaluate documentElement.scrollWidth 与 innerWidth",
+   "threshold": "scrollWidth ≤ innerWidth+1",
+   "evidence": "verifier/report.json V10",
+   "auto_check": "V10",
+   "reference": "是"
+  },
+  {
+   "id": "V11",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "800×800 窄屏（单列布局）无横向溢出",
+   "method": "evaluate scrollWidth/innerWidth 与 #kpi-panel/.grid 宽度 + 截图 v11-narrow-800.png",
+   "threshold": "scrollWidth ≤ innerWidth+1 且 grid.width ≤ innerWidth+1",
+   "evidence": "verifier/evidence/v11-narrow-800.png；verifier/report.json V11",
+   "auto_check": "V11",
+   "reference": "是"
+  },
+  {
+   "id": "V12",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "tooltip 容器 #tooltip 存在（初始 hidden）",
+   "method": "evaluate getElementById('tooltip') 与其 hidden 属性",
+   "threshold": "元素存在",
+   "evidence": "verifier/report.json V12",
+   "auto_check": "V12",
+   "reference": "是"
+  },
+  {
+   "id": "V13",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "明细表结果标签文案与样式类一致：已入职→hired、已淘汰→rejected、进行中→active",
+   "method": "遍历 #detail-tbody tr 内 .tag 的 textContent 与 classList",
+   "threshold": "bad=0",
+   "evidence": "verifier/report.json V13",
+   "auto_check": "V13",
+   "reference": "是"
+  },
+  {
+   "id": "V14",
+   "group": "V",
+   "category": "视觉/布局",
+   "criterion": "#page-title 文本含「招聘漏斗」且页脚 .page-foot 存在",
+   "method": "读取 #page-title 与 .page-foot 的 textContent",
+   "threshold": "title 含「招聘漏斗」且 foot 非空",
+   "evidence": "verifier/report.json V14",
+   "auto_check": "V14",
+   "reference": "是"
+  },
+  {
+   "id": "F01",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "点击部门 chip「研发」→ 该部门取消选中，KPI 与聚合更新",
+   "method": "真实点击 .dept-chip[data-dept=研发]，读取 snapshot 与 KPI DOM",
+   "threshold": "departments==[产品,设计,市场,职能]、applied<4000、DOM 文本==applied",
+   "evidence": "verifier/report.json F01",
+   "auto_check": "F01",
+   "reference": "是"
+  },
+  {
+   "id": "F02",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "再次点击「研发」→ 恢复全选，applied=4000",
+   "method": "再次真实点击同一 chip 并读取快照",
+   "threshold": "departments==DEPTS 且 applied==4000",
+   "evidence": "verifier/report.json F02",
+   "auto_check": "F02",
+   "reference": "是"
+  },
+  {
+   "id": "F03",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "渠道下拉选「内推」（referral）→ 完整快照与独立 oracle 一致",
+   "method": "select_option #channel-select=referral，与 ORACLE.snapshot 逐字段 deep-equal",
+   "threshold": "字段差异=0（含渠道对比仍为全量口径）",
+   "evidence": "verifier/report.json F03",
+   "auto_check": "F03",
+   "reference": "是"
+  },
+  {
+   "id": "F04",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "月份输入 3–6 → 在 referral 基础上聚合与独立 oracle 一致",
+   "method": "fill #month-from=3、#month-to=6 并触发 change，逐字段比对 oracle",
+   "threshold": "字段差异=0",
+   "evidence": "verifier/report.json F04",
+   "auto_check": "F04",
+   "reference": "是"
+  },
+  {
+   "id": "F05",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "点击「一面」漏斗条 → selectedStage=2、table.stage=2、明细标题含「一面」",
+   "method": "真实点击 .funnel-bar[data-stage=2]，读取 snapshot 与 #detail-title",
+   "threshold": "三条件同时成立",
+   "evidence": "verifier/report.json F05",
+   "auto_check": "F05",
+   "reference": "是"
+  },
+  {
+   "id": "F06",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "再次点击同一漏斗条 → 取消下钻",
+   "method": "再次点击同一 bar，读取 snapshot",
+   "threshold": "selectedStage is null 且 table.stage==0",
+   "evidence": "verifier/report.json F06",
+   "auto_check": "F06",
+   "reference": "是"
+  },
+  {
+   "id": "F07",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "点击「投递月份」表头 → 排序在 asc/desc 间切换",
+   "method": "两次点击 #detail-table th[data-sort=month] 并读取 filters.sort",
+   "threshold": "s1={month,asc} 且 s2={month,desc}",
+   "evidence": "verifier/report.json F07",
+   "auto_check": "F07",
+   "reference": "是"
+  },
+  {
+   "id": "F08",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "筛选状态写入 localStorage 并在刷新后自动恢复",
+   "method": "调用 FunnelInput.applyPartial({设计,campus,[4,8]}) → reload → 比对刷新前后快照",
+   "threshold": "快照差异=0 且恢复后 departments==[设计]",
+   "evidence": "verifier/report.json F08",
+   "auto_check": "F08",
+   "reference": "是"
+  },
+  {
+   "id": "F09",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "部门 chip 支持键盘：聚焦「产品」后 Enter 切换取消/恢复",
+   "method": "focus + keyboard.press('Enter') 两次并读取快照",
+   "threshold": "第一次不含「产品」，第二次含「产品」",
+   "evidence": "verifier/report.json F09",
+   "auto_check": "F09",
+   "reference": "是"
+  },
+  {
+   "id": "F10",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "按 Escape 清除全部筛选恢复默认",
+   "method": "setFilters 市场/2–3 后按 Escape 并读取快照",
+   "threshold": "departments==DEPTS 且 months==[1,12]",
+   "evidence": "verifier/report.json F10",
+   "auto_check": "F10",
+   "reference": "是"
+  },
+  {
+   "id": "F11",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "鼠标悬停漏斗条（投递）显示 tooltip，文本含阶段名与人数",
+   "method": "hover .funnel-bar[data-stage=0]，读取 #tooltip hidden 与 textContent",
+   "threshold": "hidden=false 且文本含「投递」与「人数」",
+   "evidence": "verifier/report.json F11",
+   "auto_check": "F11",
+   "reference": "是"
+  },
+  {
+   "id": "F12",
+   "group": "F",
+   "category": "功能/交互",
+   "criterion": "tick 驱动装饰相位：step(1) 高亮第 6 条、step(2) 高亮第 4 条、step(3) 高亮第 1 条",
+   "method": "依次 __funnel.step(1)/step(2)/step(3)，读取 .bar-shape 的 phase-active 布尔数组",
+   "threshold": "d1[5]=true & d1[1]=false；d2[3]=true & d2[5]=false；d3[0]=true & d3[3]=false",
+   "evidence": "verifier/report.json F12",
+   "auto_check": "F12",
+   "reference": "是"
+  },
+  {
+   "id": "Q01",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q01：reset 默认状态（全部门/全渠道/1-12月/无下钻） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q01",
+   "auto_check": "Q01",
+   "reference": "是"
+  },
+  {
+   "id": "Q02",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q02：只看「研发」部门 —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q02",
+   "auto_check": "Q02",
+   "reference": "是"
+  },
+  {
+   "id": "Q03",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q03：「研发」+「产品」 —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q03",
+   "auto_check": "Q03",
+   "reference": "是"
+  },
+  {
+   "id": "Q04",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q04：渠道=内推（referral） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q04",
+   "auto_check": "Q04",
+   "reference": "是"
+  },
+  {
+   "id": "Q05",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q05：月份 3..6 —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q05",
+   "auto_check": "Q05",
+   "reference": "是"
+  },
+  {
+   "id": "Q06",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q06：渠道=校园 + 月份 9..10（秋招） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q06",
+   "auto_check": "Q06",
+   "reference": "是"
+  },
+  {
+   "id": "Q07",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q07：单月 7 —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q07",
+   "auto_check": "Q07",
+   "reference": "是"
+  },
+  {
+   "id": "Q08",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q08：空态：部门=[]  —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q08",
+   "auto_check": "Q08",
+   "reference": "是"
+  },
+  {
+   "id": "Q09",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q09：下钻「一面」（stage=2） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q09",
+   "auto_check": "Q09",
+   "reference": "是"
+  },
+  {
+   "id": "Q10",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q10：下钻「入职」（stage=5） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q10",
+   "auto_check": "Q10",
+   "reference": "是"
+  },
+  {
+   "id": "Q11",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q11：reset 幂等（与 Q01 相同） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q11",
+   "auto_check": "Q11",
+   "reference": "是"
+  },
+  {
+   "id": "Q12",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q12：组合：研发+市场、招聘平台、4..9 月 —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q12",
+   "auto_check": "Q12",
+   "reference": "是"
+  },
+  {
+   "id": "Q13",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q13：渠道对比全量（部门=产品） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q13",
+   "auto_check": "Q13",
+   "reference": "是"
+  },
+  {
+   "id": "Q14",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q14：趋势 12 个月（默认） —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q14",
+   "auto_check": "Q14",
+   "reference": "是"
+  },
+  {
+   "id": "Q15",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q15：tick 步进：step(7) 后 snapshot —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q15",
+   "auto_check": "Q15",
+   "reference": "是"
+  },
+  {
+   "id": "Q16",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "goldens 场景 Q16：非法筛选防御：未知渠道/越界月份/非法阶段 —— 通过 window.__funnel 执行 reset/setFilters/step 后快照与独立 Python oracle 逐字段零容差一致（先复核 goldens 与 oracle 一致）",
+   "method": "run_verifier 先用 verifier/oracle.py 重算期望并核对 goldens.json，再在浏览器单次 evaluate 内同步执行 OPS_JS，逐字段 deep-equal",
+   "threshold": "字段差异数=0（数值 float 精确相等；int/float 按数值比较；bool 严格；null 对应 null）",
+   "evidence": "verifier/report.json Q16",
+   "auto_check": "Q16",
+   "reference": "是"
+  },
+  {
+   "id": "Q17",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "排序 id 升序与独立 oracle 一致（仅比较 table）",
+   "method": "setFilters 后与 ORACLE.snapshot 的 table 子对象逐字段 deep-equal（含 50 行上限、平局按 id 升序）",
+   "threshold": "table 字段差异数=0",
+   "evidence": "verifier/report.json Q17",
+   "auto_check": "Q17",
+   "reference": "是"
+  },
+  {
+   "id": "Q18",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "排序 month 降序与独立 oracle 一致（仅比较 table）",
+   "method": "setFilters 后与 ORACLE.snapshot 的 table 子对象逐字段 deep-equal（含 50 行上限、平局按 id 升序）",
+   "threshold": "table 字段差异数=0",
+   "evidence": "verifier/report.json Q18",
+   "auto_check": "Q18",
+   "reference": "是"
+  },
+  {
+   "id": "Q19",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "排序 stage 升序与独立 oracle 一致（仅比较 table）",
+   "method": "setFilters 后与 ORACLE.snapshot 的 table 子对象逐字段 deep-equal（含 50 行上限、平局按 id 升序）",
+   "threshold": "table 字段差异数=0",
+   "evidence": "verifier/report.json Q19",
+   "auto_check": "Q19",
+   "reference": "是"
+  },
+  {
+   "id": "Q20",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "明细表上限 50 行且 total=4000",
+   "method": "默认筛选下读取 snapshot.table",
+   "threshold": "total==4000 且 len(rows)==50",
+   "evidence": "verifier/report.json Q20",
+   "auto_check": "Q20",
+   "reference": "是"
+  },
+  {
+   "id": "Q21",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "KPI 与阶段人数恒等：applied=stages[0].count、hired=stages[5].count 且 applied=4000",
+   "method": "默认快照读取 kpis 与 stages",
+   "threshold": "三等式同时成立",
+   "evidence": "verifier/report.json Q21",
+   "auto_check": "Q21",
+   "reference": "是"
+  },
+  {
+   "id": "Q22",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "漏斗 6 阶段人数单调不增",
+   "method": "默认快照读取 stages[].count",
+   "threshold": "len(stages)==6 且 ∀i stages[i].count ≥ stages[i+1].count",
+   "evidence": "verifier/report.json Q22",
+   "auto_check": "Q22",
+   "reference": "是"
+  },
+  {
+   "id": "Q23",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "转化率展示格式：前 5 段匹配 ^\\d+\\.\\d%$，末阶段为「—」",
+   "method": "默认快照读取 stages[].convText",
+   "threshold": "正则全部匹配且 stages[5].convText=='—'",
+   "evidence": "verifier/report.json Q23",
+   "auto_check": "Q23",
+   "reference": "是"
+  },
+  {
+   "id": "Q24",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "convText 与 r3 数值的 r1 展示一致（JS toFixed 语义）",
+   "method": "对每个 stage 用 oracle.conv_text(conv) 复算并比较（null→—）",
+   "threshold": "6 段全部相等（len(stages)==6 且逐段相等）",
+   "evidence": "verifier/report.json Q24",
+   "auto_check": "Q24",
+   "reference": "是"
+  },
+  {
+   "id": "Q25",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "快照 schema 键集合与类型符合规格 §7",
+   "method": "默认快照逐层取 Object.keys 排序比较",
+   "threshold": "顶层 7 键、kpis 4 键、filters 5 键、stages 4 键、trends 3 键、channels 4 键、rows 7 键全部精确匹配",
+   "evidence": "verifier/report.json Q25",
+   "auto_check": "Q25",
+   "reference": "是"
+  },
+  {
+   "id": "Q26",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "非法筛选输入按规格防御：未知渠道→all、月份[0,99]→[1,12]、selectedStage=42→null、非法 sort→id asc",
+   "method": "setFilters 非法值后读取 snapshot.filters",
+   "threshold": "channel=='all'、months==[1,12]、selectedStage is None、sort=={id,asc}",
+   "evidence": "verifier/report.json Q26",
+   "auto_check": "Q26",
+   "reference": "是"
+  },
+  {
+   "id": "Q27",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "snapshot().filters 反映 setFilters 变更（设计 / 月份 2–5）",
+   "method": "setFilters({departments:['设计'],months:[2,5]}) 后读取 filters",
+   "threshold": "departments==['设计'] 且 months==[2,5]",
+   "evidence": "verifier/report.json Q27",
+   "auto_check": "Q27",
+   "reference": "是"
+  },
+  {
+   "id": "Q28",
+   "group": "Q",
+   "category": "定量（独立 oracle 零容差）",
+   "criterion": "空部门集合的空态：所有计数 0、转化率 null、展示 —、明细 0 行",
+   "method": "setFilters({departments:[]}) 后读取 kpis/stages/table",
+   "threshold": "applied=0,hired=0,overallConv=null,active=0,stages[0].conv=null,convText='—',table.total=0,rows=[]",
+   "evidence": "verifier/report.json Q28",
+   "auto_check": "Q28",
+   "reference": "是"
+  },
+  {
+   "id": "S01",
+   "group": "S",
+   "category": "冒烟/确定性",
+   "criterion": "全流程 0 控制台错误 / 页面异常 / 请求失败",
+   "method": "监听 console(error)/pageerror/requestfailed，执行 setFilters 与真实点击漏斗条",
+   "threshold": "errors 列表长度=0",
+   "evidence": "verifier/report.json S01",
+   "auto_check": "S01",
+   "reference": "是"
+  },
+  {
+   "id": "S02",
+   "group": "S",
+   "category": "冒烟/确定性",
+   "criterion": "零外部网络请求（全部同源）",
+   "method": "监听 request，重载页面后过滤非本源 URL",
+   "threshold": "external=[]",
+   "evidence": "verifier/report.json S02",
+   "auto_check": "S02",
+   "reference": "是"
+  },
+  {
+   "id": "S03",
+   "group": "S",
+   "category": "冒烟/确定性",
+   "criterion": "源码不含确定性禁用 API：Math.random / Date.now / new Date( / performance.now / crypto 随机",
+   "method": "静态扫描目标目录全部 .js（去注释后逐 token 匹配）",
+   "threshold": "hits=[]",
+   "evidence": "verifier/report.json S03",
+   "auto_check": "S03",
+   "reference": "是"
+  },
+  {
+   "id": "S04",
+   "group": "S",
+   "category": "冒烟/确定性",
+   "criterion": "window.__funnel 接口完整：reset/setFilters/step/snapshot 均为 function",
+   "method": "evaluate typeof 四个方法",
+   "threshold": "present=true 且 4 个均为 function",
+   "evidence": "verifier/report.json S04",
+   "auto_check": "S04",
+   "reference": "是"
+  },
+  {
+   "id": "S05",
+   "group": "S",
+   "category": "冒烟/确定性",
+   "criterion": "页面级确定性：同一操作序列（reset → setFilters 研发+职能/jobboard/3–11 → step 4）刷新前后两次快照逐字节一致",
+   "method": "执行序列两次（中间 reload），JSON.stringify(sort_keys) 比较",
+   "threshold": "a==b（记录长度）",
+   "evidence": "verifier/report.json S05",
+   "auto_check": "S05",
+   "reference": "是"
+  },
+  {
+   "id": "S06",
+   "group": "S",
+   "category": "冒烟/确定性",
+   "criterion": "file:// 协议双击 index.html 离线可运行",
+   "method": "page.goto(file://.../index.html) 后读取 snapshot",
+   "threshold": "kpis.applied==4000",
+   "evidence": "verifier/report.json S06",
+   "auto_check": "S06",
+   "reference": "是"
+  }
+ ]
+}
