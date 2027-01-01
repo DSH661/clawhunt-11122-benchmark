@@ -1,0 +1,17 @@
+{
+ "id": "S6",
+ "name": "渲染使用 Math.random（违反确定性硬约束）",
+ "description": "漏斗条宽度加 Math.random() 抖动；S03 静态扫描应直接判失败。",
+ "expected_overall": "FAIL",
+ "must_fail": ["S03"],
+ "must_pass": ["Q01", "V01", "V02", "V03", "S01", "S02", "S05", "S06"],
+ "patches": [
+  {
+   "file": "js/render.js",
+   "find": "      var bw = Math.round(left + frac * (barMax - left)); // 40%..100% of barMax",
+   "replace": "      var bw = Math.round(left + frac * (barMax - left) + Math.random() * 0.01);"
+  }
+ ],
+ "files": {},
+ "delete": []
+}
