@@ -1,0 +1,17 @@
+{
+ "id": "S4",
+ "name": "漏斗下钻失效（偷懒：点击不改变明细）",
+ "description": "点击漏斗条只重应用当前 selectedStage，明细表永远不下钻。",
+ "expected_overall": "FAIL",
+ "must_fail": ["F05"],
+ "must_pass": ["F01", "F02", "F03", "F04", "F07", "F08", "F09", "F10", "F11", "F12", "Q09", "Q10"],
+ "patches": [
+  {
+   "file": "js/input.js",
+   "find": "      var next = (snap.filters.selectedStage === stage) ? null : stage;\n      applyPartial({ selectedStage: next });",
+   "replace": "      applyPartial({ selectedStage: snap.filters.selectedStage });"
+  }
+ ],
+ "files": {},
+ "delete": []
+}
