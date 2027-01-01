@@ -1,0 +1,51 @@
+{
+ "task_id": "11122",
+ "policy_version": "timeline-v1",
+ "generated_at": "2027-01-01T16:15:00Z",
+ "stages": [
+  {
+   "stage": "build_handoff_prior_worker",
+   "description": "前序 worker 完成参考成品、FUNNEL_SPEC、oracle、run_verifier、goldens、证据截图；因 OpenCode Go 配额中断",
+   "started_at": "2027-01-01T06:50:00Z",
+   "completed_at": "2027-01-01T14:39:07Z",
+   "artifact": "solution/reference/, verifier/oracle.py, verifier/goldens.json, verifier/evidence/"
+  },
+  {
+   "stage": "resume_and_verify",
+   "description": "接手 worker 重跑 reference 60/60；修复 verifier Q24 空数组空过与 S03 对 .work 目标跳过扫描两处缺陷；写 starter 占位页",
+   "completed_at": "2027-01-01T16:05:27Z",
+   "artifact": "verifier/report.json, task/starter/index.html"
+  },
+  {
+   "stage": "starter_baseline",
+   "description": "起始骨架官方判分：5/60 FAIL（仅 V05,V10,V13,S02,S03 通过）",
+   "completed_at": "2027-01-01T16:07:15Z",
+   "artifact": "verifier/starter-report.json"
+  },
+  {
+   "stage": "discrimination_suite",
+   "description": "10 变体判别：ALT 60/60 PASS；S1–S9 全部 FAIL 且命中 must_fail（72.2 s）",
+   "completed_at": "2027-01-01T16:06:39Z",
+   "artifact": "verifier/discrimination-report.json"
+  },
+  {
+   "stage": "mutation_suite",
+   "description": "14 变异体（12 参考故障 + 2 oracle/goldens 元变异）：14/14 KILLED（103.0 s）",
+   "completed_at": "2027-01-01T16:08:52Z",
+   "artifact": "verifier/mutation-report.json"
+  },
+  {
+   "stage": "crosscheck_and_node_tests",
+   "description": "Node 22 引擎单测 22 条断言全过；JS 参考引擎与独立 Python oracle 20 场景 0 diff；gen_assets --check OK",
+   "completed_at": "2027-01-01T16:09:21Z",
+   "artifact": "logs/node-test.log, logs/crosscheck.log, logs/gen-assets-check.log"
+  },
+  {
+   "stage": "docs_rubric_package_freeze",
+   "description": "TASK/SPEC/baseline/repro/rubric 60 条/DESIGN/BENCHMARKS/README/LICENSE/SOURCES/THIRD-PARTY/UNIQUENESS/audit/records/trial；参考补丁可 apply；clean-repro；MANIFEST + check_package --no-write",
+   "completed_at": "2027-01-01T16:20:00Z",
+   "artifact": "MANIFEST.sha256, package-report.json"
+  }
+ ],
+ "note": "UTC timestamps from verifier report headers, log file mtimes and build records; approximate times are marked as such in timestamps.md."
+}
