@@ -1,0 +1,343 @@
+{
+ "format": "tidehr-discrimination-report-v1",
+ "task": "11122 TideHR 招聘漏斗数据看板 (B1 Visual Coding · 招聘漏斗 · 专家)",
+ "ok": true,
+ "summary": {
+  "variants": 10,
+  "alt_passed": [
+   "ALT"
+  ],
+  "shortcut_variants_failed": 9,
+  "elapsed_seconds": 72.2
+ },
+ "variants": [
+  {
+   "id": "ALT",
+   "name": "第二套正确实现（闭包/状态对象式引擎，无原型无 class）",
+   "expected_overall": "PASS",
+   "actual_overall": "PASS",
+   "passed": 60,
+   "total": 60,
+   "must_fail": [],
+   "missed_must_fail": [],
+   "must_pass": [],
+   "broken_must_pass": [],
+   "failed_ids": [],
+   "ok": true,
+   "elapsed_seconds": 7.2
+  },
+  {
+   "id": "S1",
+   "name": "忽略部门筛选（偷懒：默认全量数据不变）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 53,
+   "total": 60,
+   "must_fail": [
+    "Q02",
+    "Q03",
+    "Q08",
+    "Q12",
+    "Q28",
+    "F01"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "Q01",
+    "Q04",
+    "Q05",
+    "F02",
+    "F03",
+    "F04",
+    "V01",
+    "V02",
+    "V03",
+    "S01",
+    "S02"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "Q02",
+    "Q03",
+    "Q08",
+    "Q12",
+    "Q13",
+    "Q28",
+    "F01"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.2
+  },
+  {
+   "id": "S2",
+   "name": "阶段人数算成精确分布（偷懒：非累计口径）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 39,
+   "total": 60,
+   "must_fail": [
+    "Q01",
+    "Q21",
+    "V02"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "Q20",
+    "Q23",
+    "Q25",
+    "V01",
+    "S02",
+    "S03"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q21",
+    "Q22",
+    "V02",
+    "V03",
+    "F03",
+    "F04"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "S3",
+   "name": "舍入精度错误（r3 降为 2 位小数）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 43,
+   "total": 60,
+   "must_fail": [
+    "Q01",
+    "Q02",
+    "Q04",
+    "Q15"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "Q20",
+    "Q23",
+    "Q25",
+    "V01",
+    "F01",
+    "F02",
+    "S01",
+    "S02"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "F03",
+    "F04"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "S4",
+   "name": "漏斗下钻失效（偷懒：点击不改变明细）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "must_fail": [
+    "F05"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "Q09",
+    "Q10"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "F05"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "S5",
+   "name": "渠道对比口径错误（跟随渠道筛选）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 55,
+   "total": 60,
+   "must_fail": [
+    "Q04",
+    "Q06",
+    "Q12",
+    "F03"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "Q01",
+    "Q02",
+    "Q05",
+    "F01",
+    "F02"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "Q04",
+    "Q06",
+    "Q12",
+    "F03",
+    "F04"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "S6",
+   "name": "渲染使用 Math.random（违反确定性硬约束）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "must_fail": [
+    "S03"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "Q01",
+    "V01",
+    "V02",
+    "V03",
+    "S01",
+    "S02",
+    "S05",
+    "S06"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "S03"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.1
+  },
+  {
+   "id": "S7",
+   "name": "筛选不持久化（localStorage 写入被跳过）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "must_fail": [
+    "F08"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F09",
+    "F10",
+    "F11",
+    "F12"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "F08"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "S8",
+   "name": "tick 装饰相位失效（无高亮条）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "must_fail": [
+    "F12"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "Q15",
+    "V01",
+    "V02",
+    "V03",
+    "S01",
+    "S05"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "F12"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.2
+  },
+  {
+   "id": "S9",
+   "name": "窄屏布局溢出（800px 横向滚动）",
+   "expected_overall": "FAIL",
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "must_fail": [
+    "V11"
+   ],
+   "missed_must_fail": [],
+   "must_pass": [
+    "V01",
+    "V04",
+    "V05",
+    "V06",
+    "V10",
+    "F01",
+    "S01"
+   ],
+   "broken_must_pass": [],
+   "failed_ids": [
+    "V11"
+   ],
+   "ok": true,
+   "elapsed_seconds": 7.2
+  }
+ ]
+}

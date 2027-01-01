@@ -1,0 +1,9860 @@
+{
+ "format": "tidehr-goldens-v1",
+ "task": "11122 TideHR 招聘漏斗数据看板",
+ "generator": "verifier/oracle.py (independent Python implementation of FUNNEL_SPEC.md v1.0)",
+ "note": "All numbers r3-rounded; comparison is exact (zero tolerance). tick from step() only.",
+ "count": 16,
+ "checks": [
+  {
+   "id": "Q01",
+   "title": "reset 默认状态（全部门/全渠道/1-12月/无下钻）",
+   "action": {
+    "reset": true
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 4000,
+     "hired": 201,
+     "overallConv": 5.025,
+     "active": 604
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 4000,
+      "conv": 71.75,
+      "convText": "71.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 2870,
+      "conv": 54.669,
+      "convText": "54.7%"
+     },
+     {
+      "name": "一面",
+      "count": 1569,
+      "conv": 46.272,
+      "convText": "46.3%"
+     },
+     {
+      "name": "二面",
+      "count": 726,
+      "conv": 34.435,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 250,
+      "conv": 80.4,
+      "convText": "80.4%"
+     },
+     {
+      "name": "入职",
+      "count": 201,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 190,
+      "conv": 4.737
+     },
+     {
+      "month": 2,
+      "applied": 294,
+      "conv": 7.143
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 363,
+      "conv": 6.612
+     },
+     {
+      "month": 9,
+      "applied": 346,
+      "conv": 4.624
+     },
+     {
+      "month": 10,
+      "applied": 250,
+      "conv": 4.0
+     },
+     {
+      "month": 11,
+      "applied": 188,
+      "conv": 5.319
+     },
+     {
+      "month": 12,
+      "applied": 168,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 4000,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000002",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000004",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000006",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000007",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000011",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000012",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000013",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000014",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000015",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000016",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000017",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000019",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000020",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000021",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000023",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000024",
+       "dept": "设计",
+       "channel": "猎头",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000025",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000027",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000028",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 4,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000033",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000034",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000037",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000040",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000041",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 12,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000042",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000043",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000044",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000045",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000046",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000047",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000049",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000050",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q02",
+   "title": "只看「研发」部门",
+   "action": {
+    "f": {
+     "departments": [
+      "研发"
+     ]
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 1189,
+     "hired": 34,
+     "overallConv": 2.86,
+     "active": 198
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 1189,
+      "conv": 65.433,
+      "convText": "65.4%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 778,
+      "conv": 48.972,
+      "convText": "49.0%"
+     },
+     {
+      "name": "一面",
+      "count": 381,
+      "conv": 41.47,
+      "convText": "41.5%"
+     },
+     {
+      "name": "二面",
+      "count": 158,
+      "conv": 34.177,
+      "convText": "34.2%"
+     },
+     {
+      "name": "Offer",
+      "count": 54,
+      "conv": 62.963,
+      "convText": "63.0%"
+     },
+     {
+      "name": "入职",
+      "count": 34,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 69,
+      "conv": 2.899
+     },
+     {
+      "month": 2,
+      "applied": 89,
+      "conv": 4.494
+     },
+     {
+      "month": 3,
+      "applied": 97,
+      "conv": 6.186
+     },
+     {
+      "month": 4,
+      "applied": 128,
+      "conv": 1.563
+     },
+     {
+      "month": 5,
+      "applied": 144,
+      "conv": 3.472
+     },
+     {
+      "month": 6,
+      "applied": 143,
+      "conv": 2.098
+     },
+     {
+      "month": 7,
+      "applied": 142,
+      "conv": 0.0
+     },
+     {
+      "month": 8,
+      "applied": 113,
+      "conv": 4.425
+     },
+     {
+      "month": 9,
+      "applied": 93,
+      "conv": 2.151
+     },
+     {
+      "month": 10,
+      "applied": 60,
+      "conv": 1.667
+     },
+     {
+      "month": 11,
+      "applied": 53,
+      "conv": 5.66
+     },
+     {
+      "month": 12,
+      "applied": 58,
+      "conv": 1.724
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 334,
+      "hired": 13,
+      "conv": 3.892
+     },
+     {
+      "name": "内推",
+      "applied": 198,
+      "hired": 5,
+      "conv": 2.525
+     },
+     {
+      "name": "猎头",
+      "applied": 107,
+      "hired": 5,
+      "conv": 4.673
+     },
+     {
+      "name": "校园",
+      "applied": 241,
+      "hired": 1,
+      "conv": 0.415
+     },
+     {
+      "name": "招聘平台",
+      "applied": 309,
+      "hired": 10,
+      "conv": 3.236
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 1189,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000004",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000033",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000041",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 12,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000047",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000054",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000056",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000058",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000059",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000060",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000061",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000064",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 1,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000069",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000073",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 1,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000075",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000076",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000077",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000080",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000081",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000086",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000088",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000091",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000093",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000105",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000107",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000110",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 1,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000113",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000118",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 10,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000122",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000127",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 1,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000129",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000137",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000139",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000143",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000144",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000145",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000150",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 3,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q03",
+   "title": "「研发」+「产品」",
+   "action": {
+    "f": {
+     "departments": [
+      "研发",
+      "产品"
+     ]
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 1906,
+     "hired": 61,
+     "overallConv": 3.2,
+     "active": 298
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 1906,
+      "conv": 66.842,
+      "convText": "66.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 1274,
+      "conv": 50.706,
+      "convText": "50.7%"
+     },
+     {
+      "name": "一面",
+      "count": 646,
+      "conv": 42.724,
+      "convText": "42.7%"
+     },
+     {
+      "name": "二面",
+      "count": 276,
+      "conv": 32.246,
+      "convText": "32.2%"
+     },
+     {
+      "name": "Offer",
+      "count": 89,
+      "conv": 68.539,
+      "convText": "68.5%"
+     },
+     {
+      "name": "入职",
+      "count": 61,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 99,
+      "conv": 3.03
+     },
+     {
+      "month": 2,
+      "applied": 150,
+      "conv": 4.0
+     },
+     {
+      "month": 3,
+      "applied": 157,
+      "conv": 8.28
+     },
+     {
+      "month": 4,
+      "applied": 195,
+      "conv": 2.051
+     },
+     {
+      "month": 5,
+      "applied": 239,
+      "conv": 2.929
+     },
+     {
+      "month": 6,
+      "applied": 226,
+      "conv": 1.327
+     },
+     {
+      "month": 7,
+      "applied": 238,
+      "conv": 1.261
+     },
+     {
+      "month": 8,
+      "applied": 161,
+      "conv": 5.59
+     },
+     {
+      "month": 9,
+      "applied": 152,
+      "conv": 2.632
+     },
+     {
+      "month": 10,
+      "applied": 118,
+      "conv": 1.695
+     },
+     {
+      "month": 11,
+      "applied": 84,
+      "conv": 4.762
+     },
+     {
+      "month": 12,
+      "applied": 87,
+      "conv": 3.448
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 547,
+      "hired": 20,
+      "conv": 3.656
+     },
+     {
+      "name": "内推",
+      "applied": 294,
+      "hired": 12,
+      "conv": 4.082
+     },
+     {
+      "name": "猎头",
+      "applied": 184,
+      "hired": 7,
+      "conv": 3.804
+     },
+     {
+      "name": "校园",
+      "applied": 398,
+      "hired": 7,
+      "conv": 1.759
+     },
+     {
+      "name": "招聘平台",
+      "applied": 483,
+      "hired": 15,
+      "conv": 3.106
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 1906,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000004",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000007",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000015",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000033",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000041",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 12,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000047",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000054",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000055",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000056",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000058",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000059",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000060",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000061",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000063",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000064",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 1,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000069",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000073",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 1,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000075",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000076",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000077",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000078",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000080",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000081",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000083",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000086",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000088",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000089",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000091",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000092",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000093",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000094",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000095",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000099",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 11,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000100",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q04",
+   "title": "渠道=内推（referral）",
+   "action": {
+    "f": {
+     "channel": "referral"
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "referral",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "referral",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 621,
+     "hired": 26,
+     "overallConv": 4.187,
+     "active": 95
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 621,
+      "conv": 72.947,
+      "convText": "72.9%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 453,
+      "conv": 51.435,
+      "convText": "51.4%"
+     },
+     {
+      "name": "一面",
+      "count": 233,
+      "conv": 46.781,
+      "convText": "46.8%"
+     },
+     {
+      "name": "二面",
+      "count": 109,
+      "conv": 33.945,
+      "convText": "33.9%"
+     },
+     {
+      "name": "Offer",
+      "count": 37,
+      "conv": 70.27,
+      "convText": "70.3%"
+     },
+     {
+      "name": "入职",
+      "count": 26,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 32,
+      "conv": 3.125
+     },
+     {
+      "month": 2,
+      "applied": 50,
+      "conv": 4.0
+     },
+     {
+      "month": 3,
+      "applied": 55,
+      "conv": 5.455
+     },
+     {
+      "month": 4,
+      "applied": 67,
+      "conv": 1.493
+     },
+     {
+      "month": 5,
+      "applied": 71,
+      "conv": 1.408
+     },
+     {
+      "month": 6,
+      "applied": 83,
+      "conv": 7.229
+     },
+     {
+      "month": 7,
+      "applied": 72,
+      "conv": 4.167
+     },
+     {
+      "month": 8,
+      "applied": 57,
+      "conv": 3.509
+     },
+     {
+      "month": 9,
+      "applied": 42,
+      "conv": 7.143
+     },
+     {
+      "month": 10,
+      "applied": 39,
+      "conv": 5.128
+     },
+     {
+      "month": 11,
+      "applied": 25,
+      "conv": 4.0
+     },
+     {
+      "month": 12,
+      "applied": 28,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 621,
+     "rows": [
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000023",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000037",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000051",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000054",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000060",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000062",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000073",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 1,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000077",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000080",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000083",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000113",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000115",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000128",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000129",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000133",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000147",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000148",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000153",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 12,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000171",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 6,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000175",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000176",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000178",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 10,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000179",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000184",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 12,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000189",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000190",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000191",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000192",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 10,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000193",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 10,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000194",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 2,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000197",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000198",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 2,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000213",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000220",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000224",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000236",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000240",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000242",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 1,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000244",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000245",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 3,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000248",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000264",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000265",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000266",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000271",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q05",
+   "title": "月份 3..6",
+   "action": {
+    "f": {
+     "months": [
+      3,
+      6
+     ]
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     3,
+     6
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      3,
+      6
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 1700,
+     "hired": 82,
+     "overallConv": 4.824,
+     "active": 273
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 1700,
+      "conv": 70.412,
+      "convText": "70.4%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 1197,
+      "conv": 54.887,
+      "convText": "54.9%"
+     },
+     {
+      "name": "一面",
+      "count": 657,
+      "conv": 45.51,
+      "convText": "45.5%"
+     },
+     {
+      "name": "二面",
+      "count": 299,
+      "conv": 34.448,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 103,
+      "conv": 79.612,
+      "convText": "79.6%"
+     },
+     {
+      "name": "入职",
+      "count": 82,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 2,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 8,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 9,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 10,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 11,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 12,
+      "applied": 0,
+      "conv": null
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 507,
+      "hired": 25,
+      "conv": 4.931
+     },
+     {
+      "name": "内推",
+      "applied": 276,
+      "hired": 11,
+      "conv": 3.986
+     },
+     {
+      "name": "猎头",
+      "applied": 153,
+      "hired": 10,
+      "conv": 6.536
+     },
+     {
+      "name": "校园",
+      "applied": 330,
+      "hired": 13,
+      "conv": 3.939
+     },
+     {
+      "name": "招聘平台",
+      "applied": 434,
+      "hired": 23,
+      "conv": 5.3
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 1700,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000017",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000020",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000021",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000027",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000028",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 4,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000037",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000042",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000043",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000044",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000045",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000046",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000050",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000052",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000053",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000055",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000056",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000057",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000061",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000065",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000066",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000067",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000072",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000078",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000083",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000084",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000089",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000094",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000095",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000096",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 3,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000097",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 5,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000100",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000104",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000105",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000106",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 5,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000108",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000112",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000115",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000117",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000119",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000120",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q06",
+   "title": "渠道=校园 + 月份 9..10（秋招）",
+   "action": {
+    "f": {
+     "channel": "campus",
+     "months": [
+      9,
+      10
+     ]
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "campus",
+    "months": [
+     9,
+     10
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "campus",
+     "months": [
+      9,
+      10
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 115,
+     "hired": 3,
+     "overallConv": 2.609,
+     "active": 15
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 115,
+      "conv": 67.826,
+      "convText": "67.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 78,
+      "conv": 61.538,
+      "convText": "61.5%"
+     },
+     {
+      "name": "一面",
+      "count": 48,
+      "conv": 47.917,
+      "convText": "47.9%"
+     },
+     {
+      "name": "二面",
+      "count": 23,
+      "conv": 26.087,
+      "convText": "26.1%"
+     },
+     {
+      "name": "Offer",
+      "count": 6,
+      "conv": 50.0,
+      "convText": "50.0%"
+     },
+     {
+      "name": "入职",
+      "count": 3,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 2,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 3,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 4,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 5,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 6,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 7,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 8,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 9,
+      "applied": 63,
+      "conv": 3.175
+     },
+     {
+      "month": 10,
+      "applied": 52,
+      "conv": 1.923
+     },
+     {
+      "month": 11,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 12,
+      "applied": 0,
+      "conv": null
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 187,
+      "hired": 10,
+      "conv": 5.348
+     },
+     {
+      "name": "内推",
+      "applied": 81,
+      "hired": 5,
+      "conv": 6.173
+     },
+     {
+      "name": "猎头",
+      "applied": 65,
+      "hired": 1,
+      "conv": 1.538
+     },
+     {
+      "name": "校园",
+      "applied": 115,
+      "hired": 3,
+      "conv": 2.609
+     },
+     {
+      "name": "招聘平台",
+      "applied": 148,
+      "hired": 7,
+      "conv": 4.73
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 115,
+     "rows": [
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000075",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000107",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000146",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000208",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 9,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000216",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000235",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000249",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000273",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000279",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000290",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000305",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000326",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 9,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000341",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 9,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000344",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000345",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000374",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000402",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 10,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000419",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000448",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000465",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000502",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000572",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 9,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000579",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 9,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000673",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 9,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000695",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000709",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000723",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000731",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 9,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000873",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000892",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000923",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000994",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001019",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001068",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001089",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001164",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001175",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001225",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001254",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-001271",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 9,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-001279",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001283",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 10,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-001295",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-001304",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 10,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001311",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 10,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-001342",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001364",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 9,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001404",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-001455",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q07",
+   "title": "单月 7",
+   "action": {
+    "f": {
+     "months": [
+      7,
+      7
+     ]
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     7,
+     7
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      7,
+      7
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 501,
+     "hired": 23,
+     "overallConv": 4.591,
+     "active": 64
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 501,
+      "conv": 73.453,
+      "convText": "73.5%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 368,
+      "conv": 53.804,
+      "convText": "53.8%"
+     },
+     {
+      "name": "一面",
+      "count": 198,
+      "conv": 45.455,
+      "convText": "45.5%"
+     },
+     {
+      "name": "二面",
+      "count": 90,
+      "conv": 32.222,
+      "convText": "32.2%"
+     },
+     {
+      "name": "Offer",
+      "count": 29,
+      "conv": 79.31,
+      "convText": "79.3%"
+     },
+     {
+      "name": "入职",
+      "count": 23,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 2,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 3,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 4,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 5,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 6,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 9,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 10,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 11,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 12,
+      "applied": 0,
+      "conv": null
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 154,
+      "hired": 8,
+      "conv": 5.195
+     },
+     {
+      "name": "内推",
+      "applied": 72,
+      "hired": 3,
+      "conv": 4.167
+     },
+     {
+      "name": "猎头",
+      "applied": 44,
+      "hired": 1,
+      "conv": 2.273
+     },
+     {
+      "name": "校园",
+      "applied": 99,
+      "hired": 6,
+      "conv": 6.061
+     },
+     {
+      "name": "招聘平台",
+      "applied": 132,
+      "hired": 5,
+      "conv": 3.788
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 501,
+     "rows": [
+      {
+       "id": "C-000002",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000012",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000013",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000019",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000049",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000051",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000058",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000060",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000068",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000076",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000085",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000114",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000116",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000137",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000158",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000165",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000195",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000205",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000214",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000224",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000226",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000241",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000247",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000254",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000264",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000266",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000268",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000280",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000300",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000310",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000313",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000335",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000337",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000342",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000349",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000354",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000356",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000360",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000361",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000363",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000367",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000370",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000379",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000389",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000391",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000392",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q08",
+   "title": "空态：部门=[] ",
+   "action": {
+    "f": {
+     "departments": []
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 0,
+     "hired": 0,
+     "overallConv": null,
+     "active": 0
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 0,
+      "conv": null,
+      "convText": "—"
+     },
+     {
+      "name": "简历筛选",
+      "count": 0,
+      "conv": null,
+      "convText": "—"
+     },
+     {
+      "name": "一面",
+      "count": 0,
+      "conv": null,
+      "convText": "—"
+     },
+     {
+      "name": "二面",
+      "count": 0,
+      "conv": null,
+      "convText": "—"
+     },
+     {
+      "name": "Offer",
+      "count": 0,
+      "conv": null,
+      "convText": "—"
+     },
+     {
+      "name": "入职",
+      "count": 0,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 2,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 3,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 4,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 5,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 6,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 7,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 8,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 9,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 10,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 11,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 12,
+      "applied": 0,
+      "conv": null
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 0,
+      "hired": 0,
+      "conv": null
+     },
+     {
+      "name": "内推",
+      "applied": 0,
+      "hired": 0,
+      "conv": null
+     },
+     {
+      "name": "猎头",
+      "applied": 0,
+      "hired": 0,
+      "conv": null
+     },
+     {
+      "name": "校园",
+      "applied": 0,
+      "hired": 0,
+      "conv": null
+     },
+     {
+      "name": "招聘平台",
+      "applied": 0,
+      "hired": 0,
+      "conv": null
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 0,
+     "rows": []
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q09",
+   "title": "下钻「一面」（stage=2）",
+   "action": {
+    "f": {
+     "selectedStage": 2
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": 2,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": 2,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 4000,
+     "hired": 201,
+     "overallConv": 5.025,
+     "active": 604
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 4000,
+      "conv": 71.75,
+      "convText": "71.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 2870,
+      "conv": 54.669,
+      "convText": "54.7%"
+     },
+     {
+      "name": "一面",
+      "count": 1569,
+      "conv": 46.272,
+      "convText": "46.3%"
+     },
+     {
+      "name": "二面",
+      "count": 726,
+      "conv": 34.435,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 250,
+      "conv": 80.4,
+      "convText": "80.4%"
+     },
+     {
+      "name": "入职",
+      "count": 201,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 190,
+      "conv": 4.737
+     },
+     {
+      "month": 2,
+      "applied": 294,
+      "conv": 7.143
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 363,
+      "conv": 6.612
+     },
+     {
+      "month": 9,
+      "applied": 346,
+      "conv": 4.624
+     },
+     {
+      "month": 10,
+      "applied": 250,
+      "conv": 4.0
+     },
+     {
+      "month": 11,
+      "applied": 188,
+      "conv": 5.319
+     },
+     {
+      "month": 12,
+      "applied": 168,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 2,
+     "total": 1569,
+     "rows": [
+      {
+       "id": "C-000002",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000012",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000014",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000016",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000021",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000023",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000028",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 4,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000044",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000045",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000049",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000051",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000052",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000055",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000056",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000059",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000060",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000061",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000064",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 1,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000067",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000069",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000070",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000072",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000074",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 11,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000076",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000078",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000079",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 1,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000080",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000082",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000084",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000085",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000090",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 9,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000093",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000095",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000097",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 5,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000099",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 11,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000102",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 11,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000103",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 8,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000104",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000106",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 5,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000108",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000109",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000111",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000114",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q10",
+   "title": "下钻「入职」（stage=5）",
+   "action": {
+    "f": {
+     "selectedStage": 5
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": 5,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": 5,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 4000,
+     "hired": 201,
+     "overallConv": 5.025,
+     "active": 604
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 4000,
+      "conv": 71.75,
+      "convText": "71.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 2870,
+      "conv": 54.669,
+      "convText": "54.7%"
+     },
+     {
+      "name": "一面",
+      "count": 1569,
+      "conv": 46.272,
+      "convText": "46.3%"
+     },
+     {
+      "name": "二面",
+      "count": 726,
+      "conv": 34.435,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 250,
+      "conv": 80.4,
+      "convText": "80.4%"
+     },
+     {
+      "name": "入职",
+      "count": 201,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 190,
+      "conv": 4.737
+     },
+     {
+      "month": 2,
+      "applied": 294,
+      "conv": 7.143
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 363,
+      "conv": 6.612
+     },
+     {
+      "month": 9,
+      "applied": 346,
+      "conv": 4.624
+     },
+     {
+      "month": 10,
+      "applied": 250,
+      "conv": 4.0
+     },
+     {
+      "month": 11,
+      "applied": 188,
+      "conv": 5.319
+     },
+     {
+      "month": 12,
+      "applied": 168,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 5,
+     "total": 201,
+     "rows": [
+      {
+       "id": "C-000052",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000064",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 1,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000079",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 1,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000117",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000123",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 5,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000131",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000166",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 2,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000167",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000229",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000231",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 11,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000266",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000274",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 11,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000282",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 2,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000288",
+       "dept": "职能",
+       "channel": "内推",
+       "month": 10,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000296",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000297",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 11,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000298",
+       "dept": "市场",
+       "channel": "校园",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000319",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000332",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 1,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000356",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000415",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 6,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000417",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 5,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000437",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 6,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000454",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000535",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000551",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 5,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000553",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000568",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 2,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000575",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000612",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 11,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000638",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000649",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 9,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000719",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 3,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000726",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 8,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000745",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 9,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000757",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 12,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000764",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 6,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000789",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000794",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000822",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000847",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 5,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000872",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000895",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000899",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 2,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000917",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000932",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 5,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000934",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 2,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000981",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-001022",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 5,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-001038",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 2,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q11",
+   "title": "reset 幂等（与 Q01 相同）",
+   "action": {
+    "reset": true
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 4000,
+     "hired": 201,
+     "overallConv": 5.025,
+     "active": 604
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 4000,
+      "conv": 71.75,
+      "convText": "71.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 2870,
+      "conv": 54.669,
+      "convText": "54.7%"
+     },
+     {
+      "name": "一面",
+      "count": 1569,
+      "conv": 46.272,
+      "convText": "46.3%"
+     },
+     {
+      "name": "二面",
+      "count": 726,
+      "conv": 34.435,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 250,
+      "conv": 80.4,
+      "convText": "80.4%"
+     },
+     {
+      "name": "入职",
+      "count": 201,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 190,
+      "conv": 4.737
+     },
+     {
+      "month": 2,
+      "applied": 294,
+      "conv": 7.143
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 363,
+      "conv": 6.612
+     },
+     {
+      "month": 9,
+      "applied": 346,
+      "conv": 4.624
+     },
+     {
+      "month": 10,
+      "applied": 250,
+      "conv": 4.0
+     },
+     {
+      "month": 11,
+      "applied": 188,
+      "conv": 5.319
+     },
+     {
+      "month": 12,
+      "applied": 168,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 4000,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000002",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000004",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000006",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000007",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000011",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000012",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000013",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000014",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000015",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000016",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000017",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000019",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000020",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000021",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000023",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000024",
+       "dept": "设计",
+       "channel": "猎头",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000025",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000027",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000028",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 4,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000033",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000034",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000037",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000040",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000041",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 12,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000042",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000043",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000044",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000045",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000046",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000047",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000049",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000050",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q12",
+   "title": "组合：研发+市场、招聘平台、4..9 月",
+   "action": {
+    "f": {
+     "departments": [
+      "研发",
+      "市场"
+     ],
+     "channel": "jobboard",
+     "months": [
+      4,
+      9
+     ]
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "市场"
+    ],
+    "channel": "jobboard",
+    "months": [
+     4,
+     9
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "市场"
+     ],
+     "channel": "jobboard",
+     "months": [
+      4,
+      9
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 305,
+     "hired": 9,
+     "overallConv": 2.951,
+     "active": 55
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 305,
+      "conv": 67.213,
+      "convText": "67.2%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 205,
+      "conv": 52.195,
+      "convText": "52.2%"
+     },
+     {
+      "name": "一面",
+      "count": 107,
+      "conv": 41.121,
+      "convText": "41.1%"
+     },
+     {
+      "name": "二面",
+      "count": 44,
+      "conv": 25.0,
+      "convText": "25.0%"
+     },
+     {
+      "name": "Offer",
+      "count": 11,
+      "conv": 81.818,
+      "convText": "81.8%"
+     },
+     {
+      "name": "入职",
+      "count": 9,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 2,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 3,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 4,
+      "applied": 46,
+      "conv": 0.0
+     },
+     {
+      "month": 5,
+      "applied": 75,
+      "conv": 4.0
+     },
+     {
+      "month": 6,
+      "applied": 40,
+      "conv": 2.5
+     },
+     {
+      "month": 7,
+      "applied": 58,
+      "conv": 0.0
+     },
+     {
+      "month": 8,
+      "applied": 48,
+      "conv": 6.25
+     },
+     {
+      "month": 9,
+      "applied": 38,
+      "conv": 5.263
+     },
+     {
+      "month": 10,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 11,
+      "applied": 0,
+      "conv": null
+     },
+     {
+      "month": 12,
+      "applied": 0,
+      "conv": null
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 352,
+      "hired": 17,
+      "conv": 4.83
+     },
+     {
+      "name": "内推",
+      "applied": 177,
+      "hired": 6,
+      "conv": 3.39
+     },
+     {
+      "name": "猎头",
+      "applied": 104,
+      "hired": 3,
+      "conv": 2.885
+     },
+     {
+      "name": "校园",
+      "applied": 234,
+      "hired": 7,
+      "conv": 2.991
+     },
+     {
+      "name": "招聘平台",
+      "applied": 305,
+      "hired": 9,
+      "conv": 2.951
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 305,
+     "rows": [
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000019",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000059",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000108",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000137",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000144",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000145",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000152",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000154",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000156",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000200",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000212",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000221",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000247",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000276",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000277",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000283",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000284",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000286",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000325",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000327",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 9,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000328",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000334",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000335",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000359",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000361",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000363",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000377",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000391",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000393",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 3,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000399",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000413",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000430",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000431",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000434",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000461",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000466",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000468",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000478",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000492",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000496",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000499",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000530",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000532",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000550",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000571",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000582",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000594",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000597",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q13",
+   "title": "渠道对比全量（部门=产品）",
+   "action": {
+    "f": {
+     "departments": [
+      "产品"
+     ]
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "产品"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "产品"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 717,
+     "hired": 27,
+     "overallConv": 3.766,
+     "active": 100
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 717,
+      "conv": 69.177,
+      "convText": "69.2%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 496,
+      "conv": 53.427,
+      "convText": "53.4%"
+     },
+     {
+      "name": "一面",
+      "count": 265,
+      "conv": 44.528,
+      "convText": "44.5%"
+     },
+     {
+      "name": "二面",
+      "count": 118,
+      "conv": 29.661,
+      "convText": "29.7%"
+     },
+     {
+      "name": "Offer",
+      "count": 35,
+      "conv": 77.143,
+      "convText": "77.1%"
+     },
+     {
+      "name": "入职",
+      "count": 27,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 30,
+      "conv": 3.333
+     },
+     {
+      "month": 2,
+      "applied": 61,
+      "conv": 3.279
+     },
+     {
+      "month": 3,
+      "applied": 60,
+      "conv": 11.667
+     },
+     {
+      "month": 4,
+      "applied": 67,
+      "conv": 2.985
+     },
+     {
+      "month": 5,
+      "applied": 95,
+      "conv": 2.105
+     },
+     {
+      "month": 6,
+      "applied": 83,
+      "conv": 0.0
+     },
+     {
+      "month": 7,
+      "applied": 96,
+      "conv": 3.125
+     },
+     {
+      "month": 8,
+      "applied": 48,
+      "conv": 8.333
+     },
+     {
+      "month": 9,
+      "applied": 59,
+      "conv": 3.39
+     },
+     {
+      "month": 10,
+      "applied": 58,
+      "conv": 1.724
+     },
+     {
+      "month": 11,
+      "applied": 31,
+      "conv": 3.226
+     },
+     {
+      "month": 12,
+      "applied": 29,
+      "conv": 6.897
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 213,
+      "hired": 7,
+      "conv": 3.286
+     },
+     {
+      "name": "内推",
+      "applied": 96,
+      "hired": 7,
+      "conv": 7.292
+     },
+     {
+      "name": "猎头",
+      "applied": 77,
+      "hired": 2,
+      "conv": 2.597
+     },
+     {
+      "name": "校园",
+      "applied": 157,
+      "hired": 6,
+      "conv": 3.822
+     },
+     {
+      "name": "招聘平台",
+      "applied": 174,
+      "hired": 5,
+      "conv": 2.874
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 717,
+     "rows": [
+      {
+       "id": "C-000007",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000015",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000055",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000063",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000078",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 5,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000083",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000089",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000092",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000094",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000095",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000099",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 11,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000100",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000101",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000111",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000115",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000124",
+       "dept": "产品",
+       "channel": "猎头",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000130",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 1,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000132",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000133",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000142",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000148",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000149",
+       "dept": "产品",
+       "channel": "猎头",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000155",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000158",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000165",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000166",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 2,
+       "stage": 5,
+       "rejected": false,
+       "result": "已入职"
+      },
+      {
+       "id": "C-000169",
+       "dept": "产品",
+       "channel": "猎头",
+       "month": 12,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000174",
+       "dept": "产品",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000181",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 3,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000184",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 12,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000185",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000192",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 10,
+       "stage": 1,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000196",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000204",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000205",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000210",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000213",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000217",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000223",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000227",
+       "dept": "产品",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000232",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000249",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 9,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000250",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 9,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000251",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 6,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000262",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000264",
+       "dept": "产品",
+       "channel": "内推",
+       "month": 7,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000268",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000275",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q14",
+   "title": "趋势 12 个月（默认）",
+   "action": {
+    "f": {}
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 4000,
+     "hired": 201,
+     "overallConv": 5.025,
+     "active": 604
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 4000,
+      "conv": 71.75,
+      "convText": "71.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 2870,
+      "conv": 54.669,
+      "convText": "54.7%"
+     },
+     {
+      "name": "一面",
+      "count": 1569,
+      "conv": 46.272,
+      "convText": "46.3%"
+     },
+     {
+      "name": "二面",
+      "count": 726,
+      "conv": 34.435,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 250,
+      "conv": 80.4,
+      "convText": "80.4%"
+     },
+     {
+      "name": "入职",
+      "count": 201,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 190,
+      "conv": 4.737
+     },
+     {
+      "month": 2,
+      "applied": 294,
+      "conv": 7.143
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 363,
+      "conv": 6.612
+     },
+     {
+      "month": 9,
+      "applied": 346,
+      "conv": 4.624
+     },
+     {
+      "month": 10,
+      "applied": 250,
+      "conv": 4.0
+     },
+     {
+      "month": 11,
+      "applied": 188,
+      "conv": 5.319
+     },
+     {
+      "month": 12,
+      "applied": 168,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 4000,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000002",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000004",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000006",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000007",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000011",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000012",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000013",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000014",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000015",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000016",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000017",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000019",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000020",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000021",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000023",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000024",
+       "dept": "设计",
+       "channel": "猎头",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000025",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000027",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000028",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 4,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000033",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000034",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000037",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000040",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000041",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 12,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000042",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000043",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000044",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000045",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000046",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000047",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000049",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000050",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  },
+  {
+   "id": "Q15",
+   "title": "tick 步进：step(7) 后 snapshot",
+   "action": {
+    "step": 7
+   },
+   "tick": 7,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "all",
+    "months": [
+     1,
+     12
+    ],
+    "selectedStage": null,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 4000,
+     "hired": 201,
+     "overallConv": 5.025,
+     "active": 604
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 4000,
+      "conv": 71.75,
+      "convText": "71.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 2870,
+      "conv": 54.669,
+      "convText": "54.7%"
+     },
+     {
+      "name": "一面",
+      "count": 1569,
+      "conv": 46.272,
+      "convText": "46.3%"
+     },
+     {
+      "name": "二面",
+      "count": 726,
+      "conv": 34.435,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 250,
+      "conv": 80.4,
+      "convText": "80.4%"
+     },
+     {
+      "name": "入职",
+      "count": 201,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 190,
+      "conv": 4.737
+     },
+     {
+      "month": 2,
+      "applied": 294,
+      "conv": 7.143
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 363,
+      "conv": 6.612
+     },
+     {
+      "month": 9,
+      "applied": 346,
+      "conv": 4.624
+     },
+     {
+      "month": 10,
+      "applied": 250,
+      "conv": 4.0
+     },
+     {
+      "month": 11,
+      "applied": 188,
+      "conv": 5.319
+     },
+     {
+      "month": 12,
+      "applied": 168,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 4000,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000002",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000004",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000006",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000007",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000011",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000012",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000013",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000014",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000015",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000016",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000017",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000019",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000020",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000021",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000023",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000024",
+       "dept": "设计",
+       "channel": "猎头",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000025",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000027",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000028",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 4,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000033",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000034",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000037",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000040",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000041",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 12,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000042",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000043",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000044",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000045",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000046",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000047",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000049",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000050",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 7
+   }
+  },
+  {
+   "id": "Q16",
+   "title": "非法筛选防御：未知渠道/越界月份/非法阶段",
+   "action": {
+    "f": {
+     "channel": "nonsense",
+     "months": [
+      0,
+      99
+     ],
+     "selectedStage": 42
+    }
+   },
+   "tick": 0,
+   "filters": {
+    "departments": [
+     "研发",
+     "产品",
+     "设计",
+     "市场",
+     "职能"
+    ],
+    "channel": "nonsense",
+    "months": [
+     0,
+     99
+    ],
+    "selectedStage": 42,
+    "sort": {
+     "key": "id",
+     "dir": "asc"
+    }
+   },
+   "expected": {
+    "filters": {
+     "departments": [
+      "研发",
+      "产品",
+      "设计",
+      "市场",
+      "职能"
+     ],
+     "channel": "all",
+     "months": [
+      1,
+      12
+     ],
+     "selectedStage": null,
+     "sort": {
+      "key": "id",
+      "dir": "asc"
+     }
+    },
+    "kpis": {
+     "applied": 4000,
+     "hired": 201,
+     "overallConv": 5.025,
+     "active": 604
+    },
+    "stages": [
+     {
+      "name": "投递",
+      "count": 4000,
+      "conv": 71.75,
+      "convText": "71.8%"
+     },
+     {
+      "name": "简历筛选",
+      "count": 2870,
+      "conv": 54.669,
+      "convText": "54.7%"
+     },
+     {
+      "name": "一面",
+      "count": 1569,
+      "conv": 46.272,
+      "convText": "46.3%"
+     },
+     {
+      "name": "二面",
+      "count": 726,
+      "conv": 34.435,
+      "convText": "34.4%"
+     },
+     {
+      "name": "Offer",
+      "count": 250,
+      "conv": 80.4,
+      "convText": "80.4%"
+     },
+     {
+      "name": "入职",
+      "count": 201,
+      "conv": null,
+      "convText": "—"
+     }
+    ],
+    "trends": [
+     {
+      "month": 1,
+      "applied": 190,
+      "conv": 4.737
+     },
+     {
+      "month": 2,
+      "applied": 294,
+      "conv": 7.143
+     },
+     {
+      "month": 3,
+      "applied": 336,
+      "conv": 6.548
+     },
+     {
+      "month": 4,
+      "applied": 397,
+      "conv": 3.526
+     },
+     {
+      "month": 5,
+      "applied": 503,
+      "conv": 4.97
+     },
+     {
+      "month": 6,
+      "applied": 464,
+      "conv": 4.526
+     },
+     {
+      "month": 7,
+      "applied": 501,
+      "conv": 4.591
+     },
+     {
+      "month": 8,
+      "applied": 363,
+      "conv": 6.612
+     },
+     {
+      "month": 9,
+      "applied": 346,
+      "conv": 4.624
+     },
+     {
+      "month": 10,
+      "applied": 250,
+      "conv": 4.0
+     },
+     {
+      "month": 11,
+      "applied": 188,
+      "conv": 5.319
+     },
+     {
+      "month": 12,
+      "applied": 168,
+      "conv": 3.571
+     }
+    ],
+    "channels": [
+     {
+      "name": "官网",
+      "applied": 1193,
+      "hired": 67,
+      "conv": 5.616
+     },
+     {
+      "name": "内推",
+      "applied": 621,
+      "hired": 26,
+      "conv": 4.187
+     },
+     {
+      "name": "猎头",
+      "applied": 375,
+      "hired": 18,
+      "conv": 4.8
+     },
+     {
+      "name": "校园",
+      "applied": 791,
+      "hired": 39,
+      "conv": 4.93
+     },
+     {
+      "name": "招聘平台",
+      "applied": 1020,
+      "hired": 51,
+      "conv": 5.0
+     }
+    ],
+    "table": {
+     "stage": 0,
+     "total": 4000,
+     "rows": [
+      {
+       "id": "C-000001",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000002",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000003",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000004",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 11,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000005",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000006",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 10,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000007",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 8,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000008",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 3,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000009",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000010",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000011",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000012",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000013",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000014",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000015",
+       "dept": "产品",
+       "channel": "官网",
+       "month": 8,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000016",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 10,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000017",
+       "dept": "设计",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000018",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000019",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000020",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000021",
+       "dept": "职能",
+       "channel": "校园",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000022",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000023",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 2,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000024",
+       "dept": "设计",
+       "channel": "猎头",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000025",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000026",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000027",
+       "dept": "职能",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000028",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 5,
+       "stage": 4,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000029",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 8,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000030",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 9,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000031",
+       "dept": "产品",
+       "channel": "校园",
+       "month": 10,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000032",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 2,
+       "rejected": false,
+       "result": "进行中"
+      },
+      {
+       "id": "C-000033",
+       "dept": "研发",
+       "channel": "招聘平台",
+       "month": 12,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000034",
+       "dept": "设计",
+       "channel": "招聘平台",
+       "month": 8,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000035",
+       "dept": "研发",
+       "channel": "猎头",
+       "month": 7,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000036",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 4,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000037",
+       "dept": "市场",
+       "channel": "内推",
+       "month": 4,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000038",
+       "dept": "设计",
+       "channel": "内推",
+       "month": 7,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000039",
+       "dept": "研发",
+       "channel": "内推",
+       "month": 11,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000040",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 2,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000041",
+       "dept": "研发",
+       "channel": "官网",
+       "month": 12,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000042",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000043",
+       "dept": "设计",
+       "channel": "校园",
+       "month": 6,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000044",
+       "dept": "职能",
+       "channel": "招聘平台",
+       "month": 3,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000045",
+       "dept": "职能",
+       "channel": "猎头",
+       "month": 4,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000046",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 5,
+       "stage": 1,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000047",
+       "dept": "研发",
+       "channel": "校园",
+       "month": 2,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000048",
+       "dept": "市场",
+       "channel": "招聘平台",
+       "month": 6,
+       "stage": 2,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000049",
+       "dept": "市场",
+       "channel": "官网",
+       "month": 7,
+       "stage": 3,
+       "rejected": true,
+       "result": "已淘汰"
+      },
+      {
+       "id": "C-000050",
+       "dept": "市场",
+       "channel": "猎头",
+       "month": 5,
+       "stage": 0,
+       "rejected": true,
+       "result": "已淘汰"
+      }
+     ]
+    },
+    "tick": 0
+   }
+  }
+ ]
+}

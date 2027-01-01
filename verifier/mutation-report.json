@@ -1,0 +1,396 @@
+{
+ "format": "tidehr-mutation-report-v1",
+ "task": "11122 TideHR 招聘漏斗数据看板 (B1 Visual Coding · 招聘漏斗 · 专家)",
+ "ok": true,
+ "summary": {
+  "mutants": 14,
+  "killed": 14,
+  "survived": 0,
+  "ref_mutants": 12,
+  "meta_mutants": 2,
+  "elapsed_seconds": 103.0
+ },
+ "mutants": [
+  {
+   "id": "M01",
+   "kind": "ref",
+   "file": "js/engine.js",
+   "description": "r3 舍入精度降为 2 位小数（违反 §0 的 3 位小数零容差）",
+   "expected_fail": [
+    "Q01",
+    "Q02",
+    "Q15"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 43,
+   "total": 60,
+   "failed_count": 17,
+   "failed_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "F03",
+    "F04"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "M02",
+   "kind": "ref",
+   "file": "js/engine.js",
+   "description": "阶段人数用精确分布而非累计口径 stage>=i",
+   "expected_fail": [
+    "Q01",
+    "Q21",
+    "V02"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 39,
+   "total": 60,
+   "failed_count": 21,
+   "failed_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q21",
+    "Q22",
+    "V02",
+    "V03",
+    "F03",
+    "F04"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.4
+  },
+  {
+   "id": "M03",
+   "kind": "ref",
+   "file": "js/engine.js",
+   "description": "忽略部门筛选（永远返回全量 4000 条）",
+   "expected_fail": [
+    "Q02",
+    "Q08",
+    "F01"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 53,
+   "total": 60,
+   "failed_count": 7,
+   "failed_ids": [
+    "Q02",
+    "Q03",
+    "Q08",
+    "Q12",
+    "Q13",
+    "Q28",
+    "F01"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "M04",
+   "kind": "ref",
+   "file": "js/engine.js",
+   "description": "渠道对比口径跟随渠道筛选（违反 §2.6）",
+   "expected_fail": [
+    "Q04",
+    "Q06",
+    "F03"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 55,
+   "total": 60,
+   "failed_count": 5,
+   "failed_ids": [
+    "Q04",
+    "Q06",
+    "Q12",
+    "F03",
+    "F04"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.5
+  },
+  {
+   "id": "M05",
+   "kind": "ref",
+   "file": "js/engine.js",
+   "description": "明细表上限从 50 行放宽到 100 行",
+   "expected_fail": [
+    "Q01",
+    "Q20"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 39,
+   "total": 60,
+   "failed_count": 21,
+   "failed_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "F03",
+    "F04"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.7
+  },
+  {
+   "id": "M06",
+   "kind": "ref",
+   "file": "js/engine.js",
+   "description": "空转化率展示串不用破折号「—」而写 0.0%",
+   "expected_fail": [
+    "Q01",
+    "Q23",
+    "Q28"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 40,
+   "total": 60,
+   "failed_count": 20,
+   "failed_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q23",
+    "Q28",
+    "F03",
+    "F04"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.2
+  },
+  {
+   "id": "M07",
+   "kind": "ref",
+   "file": "js/engine.js",
+   "description": "step(n) 不推进 tick",
+   "expected_fail": [
+    "Q15",
+    "F12"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 58,
+   "total": 60,
+   "failed_count": 2,
+   "failed_ids": [
+    "Q15",
+    "F12"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.3
+  },
+  {
+   "id": "M08",
+   "kind": "ref",
+   "file": "js/input.js",
+   "description": "筛选状态不写入 localStorage",
+   "expected_fail": [
+    "F08"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "failed_count": 1,
+   "failed_ids": [
+    "F08"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.5
+  },
+  {
+   "id": "M09",
+   "kind": "ref",
+   "file": "js/input.js",
+   "description": "漏斗条点击下钻失效",
+   "expected_fail": [
+    "F05"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "failed_count": 1,
+   "failed_ids": [
+    "F05"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.5
+  },
+  {
+   "id": "M10",
+   "kind": "ref",
+   "file": "js/render.js",
+   "description": "tick 相位高亮样式类被移除",
+   "expected_fail": [
+    "F12"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "failed_count": 1,
+   "failed_ids": [
+    "F12"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.4
+  },
+  {
+   "id": "M11",
+   "kind": "ref",
+   "file": "css/style.css",
+   "description": "800px 断点强制 KPI 面板最小宽度 1200px（窄屏溢出）",
+   "expected_fail": [
+    "V11"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "failed_count": 1,
+   "failed_ids": [
+    "V11"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.2
+  },
+  {
+   "id": "M12",
+   "kind": "ref",
+   "file": "js/render.js",
+   "description": "渲染层引入 Math.random（违反确定性硬约束）",
+   "expected_fail": [
+    "S03"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "failed_count": 1,
+   "failed_ids": [
+    "S03"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.2
+  },
+  {
+   "id": "M13",
+   "kind": "oracle",
+   "file": "verifier/oracle.py",
+   "description": "元变异：篡改独立 oracle 的 r3 精度，goldens 完整性复核应判失败",
+   "expected_fail": [
+    "Q01",
+    "Q02"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 43,
+   "total": 60,
+   "failed_count": 17,
+   "failed_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "F03",
+    "F04"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.1
+  },
+  {
+   "id": "M14",
+   "kind": "goldens",
+   "file": "verifier/goldens.json",
+   "description": "元变异：篡改 goldens.json 的期望 applied（4000→3999），oracle 复核应判失败",
+   "expected_fail": [
+    "Q01"
+   ],
+   "actual_overall": "FAIL",
+   "passed": 59,
+   "total": 60,
+   "failed_count": 1,
+   "failed_ids": [
+    "Q01"
+   ],
+   "missed_expected_fail": [],
+   "killed": true,
+   "elapsed_seconds": 7.3
+  }
+ ]
+}

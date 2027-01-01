@@ -1,0 +1,455 @@
+{
+ "format": "tidehr-verifier-report-v1",
+ "task": "11122 TideHR 招聘漏斗数据看板 (B1 Visual Coding · 招聘漏斗 · 专家)",
+ "target": "task\\starter",
+ "generated_at_utc": "2027-01-01T16:07:15Z",
+ "summary": {
+  "passed": 5,
+  "total": 60,
+  "overall": "FAIL"
+ },
+ "counts": {
+  "passed": 5,
+  "total": 60
+ },
+ "groups": {
+  "Q": {
+   "passed": 0,
+   "total": 28
+  },
+  "V": {
+   "passed": 3,
+   "total": 14
+  },
+  "F": {
+   "passed": 0,
+   "total": 12
+  },
+  "S": {
+   "passed": 2,
+   "total": 6
+  }
+ },
+ "checks": [
+  {
+   "id": "Q01",
+   "group": "Q",
+   "title": "reset 默认状态（全部门/全渠道/1-12月/无下钻）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q02",
+   "group": "Q",
+   "title": "只看「研发」部门",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q03",
+   "group": "Q",
+   "title": "「研发」+「产品」",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q04",
+   "group": "Q",
+   "title": "渠道=内推（referral）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q05",
+   "group": "Q",
+   "title": "月份 3..6",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q06",
+   "group": "Q",
+   "title": "渠道=校园 + 月份 9..10（秋招）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q07",
+   "group": "Q",
+   "title": "单月 7",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q08",
+   "group": "Q",
+   "title": "空态：部门=[] ",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q09",
+   "group": "Q",
+   "title": "下钻「一面」（stage=2）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q10",
+   "group": "Q",
+   "title": "下钻「入职」（stage=5）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q11",
+   "group": "Q",
+   "title": "reset 幂等（与 Q01 相同）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q12",
+   "group": "Q",
+   "title": "组合：研发+市场、招聘平台、4..9 月",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q13",
+   "group": "Q",
+   "title": "渠道对比全量（部门=产品）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q14",
+   "group": "Q",
+   "title": "趋势 12 个月（默认）",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q15",
+   "group": "Q",
+   "title": "tick 步进：step(7) 后 snapshot",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q16",
+   "group": "Q",
+   "title": "非法筛选防御：未知渠道/越界月份/非法阶段",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q17",
+   "group": "Q",
+   "title": "排序 id 升序与独立 oracle 一致",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q18",
+   "group": "Q",
+   "title": "排序 month 降序与独立 oracle 一致",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q19",
+   "group": "Q",
+   "title": "排序 stage 升序与独立 oracle 一致",
+   "ok": false,
+   "detail": "window.__funnel is missing"
+  },
+  {
+   "id": "Q20",
+   "group": "Q",
+   "title": "明细表上限 50 行且 total=4000",
+   "ok": false,
+   "detail": "total=None rows=0"
+  },
+  {
+   "id": "Q21",
+   "group": "Q",
+   "title": "KPI 与阶段人数恒等",
+   "ok": false,
+   "detail": "exception: list index out of range"
+  },
+  {
+   "id": "Q22",
+   "group": "Q",
+   "title": "漏斗阶段人数单调不增",
+   "ok": false,
+   "detail": "counts=[]"
+  },
+  {
+   "id": "Q23",
+   "group": "Q",
+   "title": "转化率展示格式（r1 百分比 / 末阶段 —）",
+   "ok": false,
+   "detail": "texts=[]"
+  },
+  {
+   "id": "Q24",
+   "group": "Q",
+   "title": "convText 与 r3 数值的 r1 展示一致（toFixed 语义）",
+   "ok": false,
+   "detail": "pairs=[]"
+  },
+  {
+   "id": "Q25",
+   "group": "Q",
+   "title": "快照 schema 键集合与类型符合规格 §7",
+   "ok": false,
+   "detail": "top=[]"
+  },
+  {
+   "id": "Q26",
+   "group": "Q",
+   "title": "非法筛选输入按规格防御（渠道/月份/阶段/排序）",
+   "ok": false,
+   "detail": "{}"
+  },
+  {
+   "id": "Q27",
+   "group": "Q",
+   "title": "snapshot().filters 反映 setFilters 变更",
+   "ok": false,
+   "detail": "{}"
+  },
+  {
+   "id": "Q28",
+   "group": "Q",
+   "title": "空部门集合的空态",
+   "ok": false,
+   "detail": "exception: list index out of range"
+  },
+  {
+   "id": "V01",
+   "group": "V",
+   "title": "SVG 漏斗存在且恰好 6 个阶段条（data-stage 0..5、标签齐全）",
+   "ok": false,
+   "detail": "{\"svg\": false}"
+  },
+  {
+   "id": "V02",
+   "group": "V",
+   "title": "漏斗条宽度单调",
+   "ok": false,
+   "detail": "exception: Page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:377:30), <anonymous>:3:43)\n    a"
+  },
+  {
+   "id": "V03",
+   "group": "V",
+   "title": "漏斗宽度比例映射",
+   "ok": false,
+   "detail": "exception: Page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:377:30), <anonymous>:3:43)\n    a"
+  },
+  {
+   "id": "V04",
+   "group": "V",
+   "title": "4 张 KPI 卡可见且数值非空",
+   "ok": false,
+   "detail": "{\"kpi-applied-v\": null, \"kpi-hired-v\": null, \"kpi-overall-v\": null, \"kpi-active-v\": null}"
+  },
+  {
+   "id": "V05",
+   "group": "V",
+   "title": "1440×900 整页截图非纯色（内容已渲染）",
+   "ok": true,
+   "detail": "{'std': 23.68, 'colors': 564, 'size': 30522}"
+  },
+  {
+   "id": "V06",
+   "group": "V",
+   "title": "标题/标签/KPI 文字对比度 ≥ 4.5:1",
+   "ok": false,
+   "detail": "{\"#page-title\": null, \".panel-title\": null, \".kpi-value\": null, \".kpi-label\": null}"
+  },
+  {
+   "id": "V07",
+   "group": "V",
+   "title": "趋势图 12 个月数据点（data-month 1..12）+ 折线",
+   "ok": false,
+   "detail": "null"
+  },
+  {
+   "id": "V08",
+   "group": "V",
+   "title": "渠道对比 5 个条形（data-channel 齐全且顺序固定）",
+   "ok": false,
+   "detail": "null"
+  },
+  {
+   "id": "V09",
+   "group": "V",
+   "title": "明细表 6 列且至少 1 行数据",
+   "ok": false,
+   "detail": "null"
+  },
+  {
+   "id": "V10",
+   "group": "V",
+   "title": "1440×900 无横向溢出",
+   "ok": true,
+   "detail": "{\"sw\": 1440, \"iw\": 1440}"
+  },
+  {
+   "id": "V11",
+   "group": "V",
+   "title": "800px 窄屏无横向溢出",
+   "ok": false,
+   "detail": "exception: Page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')\n    at eval (eval at evaluate (:377:30), <anonymous>:2:63)\n"
+  },
+  {
+   "id": "V12",
+   "group": "V",
+   "title": "tooltip 容器存在（初始隐藏）",
+   "ok": false,
+   "detail": "null"
+  },
+  {
+   "id": "V13",
+   "group": "V",
+   "title": "明细结果标签文案与样式一致（进行中/已淘汰/已入职）",
+   "ok": true,
+   "detail": "{\"bad\": 0, \"seen\": {}}"
+  },
+  {
+   "id": "V14",
+   "group": "V",
+   "title": "页面标题含「招聘漏斗」且页脚存在",
+   "ok": false,
+   "detail": "{\"title\": null, \"foot\": null}"
+  },
+  {
+   "id": "F01",
+   "group": "F",
+   "title": "部门 chip 切换",
+   "ok": false,
+   "detail": "exception: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".dept-chip[data-dept=\\\"研发\\\"]\")\n"
+  },
+  {
+   "id": "F02",
+   "group": "F",
+   "title": "chip 恢复",
+   "ok": false,
+   "detail": "exception: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".dept-chip[data-dept=\\\"研发\\\"]\")\n"
+  },
+  {
+   "id": "F03",
+   "group": "F",
+   "title": "渠道下拉",
+   "ok": false,
+   "detail": "exception: Page.select_option: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#channel-select\")\n"
+  },
+  {
+   "id": "F04",
+   "group": "F",
+   "title": "月份输入",
+   "ok": false,
+   "detail": "exception: Page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#month-from\")\n"
+  },
+  {
+   "id": "F05",
+   "group": "F",
+   "title": "漏斗下钻",
+   "ok": false,
+   "detail": "exception: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".funnel-bar[data-stage=\\\"2\\\"]\")\n"
+  },
+  {
+   "id": "F06",
+   "group": "F",
+   "title": "取消下钻",
+   "ok": false,
+   "detail": "exception: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".funnel-bar[data-stage=\\\"2\\\"]\")\n"
+  },
+  {
+   "id": "F07",
+   "group": "F",
+   "title": "表头排序",
+   "ok": false,
+   "detail": "exception: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#detail-table th[data-sort=\\\"month\\\"]\")\n"
+  },
+  {
+   "id": "F08",
+   "group": "F",
+   "title": "筛选持久化",
+   "ok": false,
+   "detail": "exception: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'applyPartial')\n    at eval (eval at evaluate (:377:30), <anonymous>:2:34)\n    "
+  },
+  {
+   "id": "F09",
+   "group": "F",
+   "title": "键盘 chip 切换",
+   "ok": false,
+   "detail": "exception: Page.focus: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".dept-chip[data-dept=\\\"产品\\\"]\")\n"
+  },
+  {
+   "id": "F10",
+   "group": "F",
+   "title": "Escape 清除筛选",
+   "ok": false,
+   "detail": "exception: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'setFilters')\n    at eval (eval at evaluate (:377:30), <anonymous>:1:23)\n    at"
+  },
+  {
+   "id": "F11",
+   "group": "F",
+   "title": "悬停 tooltip",
+   "ok": false,
+   "detail": "exception: Page.hover: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".funnel-bar[data-stage=\\\"0\\\"]\")\n"
+  },
+  {
+   "id": "F12",
+   "group": "F",
+   "title": "tick 相位",
+   "ok": false,
+   "detail": "exception: list index out of range"
+  },
+  {
+   "id": "S01",
+   "group": "S",
+   "title": "0 控制台错误",
+   "ok": false,
+   "detail": "exception: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".funnel-bar[data-stage=\\\"3\\\"]\")\n"
+  },
+  {
+   "id": "S02",
+   "group": "S",
+   "title": "零外部网络请求（全部同源）",
+   "ok": true,
+   "detail": "external=[] total=2"
+  },
+  {
+   "id": "S03",
+   "group": "S",
+   "title": "源码无 Math.random/Date.now/new Date/performance.now/crypto 随机",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "id": "S04",
+   "group": "S",
+   "title": "window.__funnel 接口完整（reset/setFilters/step/snapshot）",
+   "ok": false,
+   "detail": "{\"present\": false}"
+  },
+  {
+   "id": "S05",
+   "group": "S",
+   "title": "页面级确定性",
+   "ok": false,
+   "detail": "exception: 'final'"
+  },
+  {
+   "id": "S06",
+   "group": "S",
+   "title": "file:// 协议离线可运行（双击 index.html）",
+   "ok": false,
+   "detail": "applied=None"
+  }
+ ]
+}

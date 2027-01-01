@@ -1,0 +1,455 @@
+{
+ "format": "tidehr-verifier-report-v1",
+ "task": "11122 TideHR 招聘漏斗数据看板 (B1 Visual Coding · 招聘漏斗 · 专家)",
+ "target": "solution\\reference",
+ "generated_at_utc": "2027-01-01T16:05:27Z",
+ "summary": {
+  "passed": 60,
+  "total": 60,
+  "overall": "PASS"
+ },
+ "counts": {
+  "passed": 60,
+  "total": 60
+ },
+ "groups": {
+  "Q": {
+   "passed": 28,
+   "total": 28
+  },
+  "V": {
+   "passed": 14,
+   "total": 14
+  },
+  "F": {
+   "passed": 12,
+   "total": 12
+  },
+  "S": {
+   "passed": 6,
+   "total": 6
+  }
+ },
+ "checks": [
+  {
+   "id": "Q01",
+   "group": "Q",
+   "title": "reset 默认状态（全部门/全渠道/1-12月/无下钻）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q02",
+   "group": "Q",
+   "title": "只看「研发」部门",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q03",
+   "group": "Q",
+   "title": "「研发」+「产品」",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q04",
+   "group": "Q",
+   "title": "渠道=内推（referral）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q05",
+   "group": "Q",
+   "title": "月份 3..6",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q06",
+   "group": "Q",
+   "title": "渠道=校园 + 月份 9..10（秋招）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q07",
+   "group": "Q",
+   "title": "单月 7",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q08",
+   "group": "Q",
+   "title": "空态：部门=[] ",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q09",
+   "group": "Q",
+   "title": "下钻「一面」（stage=2）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q10",
+   "group": "Q",
+   "title": "下钻「入职」（stage=5）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q11",
+   "group": "Q",
+   "title": "reset 幂等（与 Q01 相同）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q12",
+   "group": "Q",
+   "title": "组合：研发+市场、招聘平台、4..9 月",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q13",
+   "group": "Q",
+   "title": "渠道对比全量（部门=产品）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q14",
+   "group": "Q",
+   "title": "趋势 12 个月（默认）",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q15",
+   "group": "Q",
+   "title": "tick 步进：step(7) 后 snapshot",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q16",
+   "group": "Q",
+   "title": "非法筛选防御：未知渠道/越界月份/非法阶段",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q17",
+   "group": "Q",
+   "title": "排序 id 升序与独立 oracle 一致",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q18",
+   "group": "Q",
+   "title": "排序 month 降序与独立 oracle 一致",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q19",
+   "group": "Q",
+   "title": "排序 stage 升序与独立 oracle 一致",
+   "ok": true,
+   "detail": "zero-tolerance match"
+  },
+  {
+   "id": "Q20",
+   "group": "Q",
+   "title": "明细表上限 50 行且 total=4000",
+   "ok": true,
+   "detail": "total=4000 rows=50"
+  },
+  {
+   "id": "Q21",
+   "group": "Q",
+   "title": "KPI 与阶段人数恒等（applied=stages[0], hired=stages[5]）",
+   "ok": true,
+   "detail": "applied=4000 hired=201 stages0=4000 stages5=201"
+  },
+  {
+   "id": "Q22",
+   "group": "Q",
+   "title": "漏斗阶段人数单调不增",
+   "ok": true,
+   "detail": "counts=[4000, 2870, 1569, 726, 250, 201]"
+  },
+  {
+   "id": "Q23",
+   "group": "Q",
+   "title": "转化率展示格式（r1 百分比 / 末阶段 —）",
+   "ok": true,
+   "detail": "texts=['71.8%', '54.7%', '46.3%', '34.4%', '80.4%', '—']"
+  },
+  {
+   "id": "Q24",
+   "group": "Q",
+   "title": "convText 与 r3 数值的 r1 展示一致（toFixed 语义）",
+   "ok": true,
+   "detail": "pairs=[(71.75, '71.8%'), (54.669, '54.7%'), (46.272, '46.3%'), (34.435, '34.4%'), (80.4, '80.4%'), (None, '—')]"
+  },
+  {
+   "id": "Q25",
+   "group": "Q",
+   "title": "快照 schema 键集合与类型符合规格 §7",
+   "ok": true,
+   "detail": "top=['channels', 'filters', 'kpis', 'stages', 'table', 'tick', 'trends']"
+  },
+  {
+   "id": "Q26",
+   "group": "Q",
+   "title": "非法筛选输入按规格防御（渠道/月份/阶段/排序）",
+   "ok": true,
+   "detail": "{\"departments\": [\"研发\", \"产品\", \"设计\", \"市场\", \"职能\"], \"channel\": \"all\", \"months\": [1, 12], \"selectedStage\": null, \"sort\": {\"key\": \"id\", \"dir\": \"asc\"}}"
+  },
+  {
+   "id": "Q27",
+   "group": "Q",
+   "title": "snapshot().filters 反映 setFilters 变更",
+   "ok": true,
+   "detail": "{\"departments\": [\"设计\"], \"channel\": \"all\", \"months\": [2, 5], \"selectedStage\": null, \"sort\": {\"key\": \"id\", \"dir\": \"asc\"}}"
+  },
+  {
+   "id": "Q28",
+   "group": "Q",
+   "title": "空部门集合的空态（0/null/—）",
+   "ok": true,
+   "detail": "applied=0 overallConv=None convText=— tableTotal=0"
+  },
+  {
+   "id": "V01",
+   "group": "V",
+   "title": "SVG 漏斗存在且恰好 6 个阶段条（data-stage 0..5、标签齐全）",
+   "ok": true,
+   "detail": "{\"svg\": true, \"n\": 6, \"stages\": [0, 1, 2, 3, 4, 5], \"rects\": [{\"w\": 172, \"h\": 44}, {\"w\": 143, \"h\": 44}, {\"w\": 109, \"h\": 44}, {\"w\": 88, \"h\": 44}, {\"w\": 75, \"h\": 44}, {\"w\": 74, \"h\": 44}], \"labels\": [\"投递人数 4000转化 71.8%\", \"简历筛选人数 2870转化 54.7%\", \"一面人数 1569转化 46.3%\", \"二面人数 726转化 34.4%\""
+  },
+  {
+   "id": "V02",
+   "group": "V",
+   "title": "漏斗条宽度随人数单调（多→宽、少→窄）",
+   "ok": true,
+   "detail": "counts=[4000, 2870, 1569, 726, 250, 201] widths=[172, 143, 109, 88, 75, 74]"
+  },
+  {
+   "id": "V03",
+   "group": "V",
+   "title": "漏斗宽度按 40%–100% 比例映射",
+   "ok": true,
+   "detail": "ratio0=1.000 ratioLast=0.430 expected=0.430"
+  },
+  {
+   "id": "V04",
+   "group": "V",
+   "title": "4 张 KPI 卡可见且数值非空",
+   "ok": true,
+   "detail": "{\"kpi-applied-v\": {\"w\": 300.5, \"h\": 37.6875, \"txt\": \"4000\", \"vis\": true}, \"kpi-hired-v\": {\"w\": 300.5, \"h\": 37.6875, \"txt\": \"201\", \"vis\": true}, \"kpi-overall-v\": {\"w\": 300.5, \"h\": 37.6875, \"txt\": \"5.0%\", \"vis\": true}, \"kpi-active-v\": {\"w\": 3"
+  },
+  {
+   "id": "V05",
+   "group": "V",
+   "title": "1440×900 整页截图非纯色（内容已渲染）",
+   "ok": true,
+   "detail": "{'std': 30.12, 'colors': 1470, 'size': 112919}"
+  },
+  {
+   "id": "V06",
+   "group": "V",
+   "title": "标题/标签/KPI 文字对比度 ≥ 4.5:1",
+   "ok": true,
+   "detail": "{\"#page-title\": 14.59, \".panel-title\": 15.78, \".kpi-value\": 15.78, \".kpi-label\": 5.74}"
+  },
+  {
+   "id": "V07",
+   "group": "V",
+   "title": "趋势图 12 个月数据点（data-month 1..12）+ 折线",
+   "ok": true,
+   "detail": "{\"dots\": 12, \"months\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], \"hasPath\": true}"
+  },
+  {
+   "id": "V08",
+   "group": "V",
+   "title": "渠道对比 5 个条形（data-channel 齐全且顺序固定）",
+   "ok": true,
+   "detail": "{\"n\": 5, \"names\": [\"官网\", \"内推\", \"猎头\", \"校园\", \"招聘平台\"]}"
+  },
+  {
+   "id": "V09",
+   "group": "V",
+   "title": "明细表 6 列且至少 1 行数据",
+   "ok": true,
+   "detail": "{\"cols\": 6, \"heads\": [\"ID▲\", \"部门\", \"渠道\", \"投递月份\", \"阶段\", \"结果\"], \"rows\": 50}"
+  },
+  {
+   "id": "V10",
+   "group": "V",
+   "title": "1440×900 无横向溢出",
+   "ok": true,
+   "detail": "{\"sw\": 1440, \"iw\": 1440}"
+  },
+  {
+   "id": "V11",
+   "group": "V",
+   "title": "800px 窄屏无横向溢出（单列布局）",
+   "ok": true,
+   "detail": "{\"sw\": 800, \"iw\": 800, \"kpiW\": 772, \"gridW\": 772}"
+  },
+  {
+   "id": "V12",
+   "group": "V",
+   "title": "tooltip 容器存在（初始隐藏）",
+   "ok": true,
+   "detail": "{\"hidden\": true}"
+  },
+  {
+   "id": "V13",
+   "group": "V",
+   "title": "明细结果标签文案与样式一致（进行中/已淘汰/已入职）",
+   "ok": true,
+   "detail": "{\"bad\": 0, \"seen\": {\"已淘汰\": 45, \"进行中\": 5}}"
+  },
+  {
+   "id": "V14",
+   "group": "V",
+   "title": "页面标题含「招聘漏斗」且页脚存在",
+   "ok": true,
+   "detail": "{\"title\": \"TideHR 招聘漏斗数据看板\", \"foot\": \"TideHR 看板 · 供 AI 训练/评测使用的合成基准题 · 无第三方依赖 · 可离线运行\"}"
+  },
+  {
+   "id": "F01",
+   "group": "F",
+   "title": "点击部门 chip「研发」→ 筛选与 KPI 更新",
+   "ok": true,
+   "detail": "depts=['产品', '设计', '市场', '职能'] applied=2811 dom=2811"
+  },
+  {
+   "id": "F02",
+   "group": "F",
+   "title": "再次点击恢复全选（applied=4000）",
+   "ok": true,
+   "detail": "depts=['研发', '产品', '设计', '市场', '职能'] applied=4000"
+  },
+  {
+   "id": "F03",
+   "group": "F",
+   "title": "渠道下拉→内推，聚合与 oracle 一致",
+   "ok": true,
+   "detail": "match"
+  },
+  {
+   "id": "F04",
+   "group": "F",
+   "title": "月份输入 3–6 → 聚合与 oracle 一致",
+   "ok": true,
+   "detail": "match"
+  },
+  {
+   "id": "F05",
+   "group": "F",
+   "title": "点击「一面」漏斗条 → 下钻明细",
+   "ok": true,
+   "detail": "selectedStage=2 tableStage=2 title=一面 明细"
+  },
+  {
+   "id": "F06",
+   "group": "F",
+   "title": "再次点击同一条 → 取消下钻",
+   "ok": true,
+   "detail": "selectedStage=None tableStage=0"
+  },
+  {
+   "id": "F07",
+   "group": "F",
+   "title": "表头点击排序 asc/desc 切换",
+   "ok": true,
+   "detail": "s1={'key': 'month', 'dir': 'asc'} s2={'key': 'month', 'dir': 'desc'}"
+  },
+  {
+   "id": "F08",
+   "group": "F",
+   "title": "筛选状态经 localStorage 在刷新后恢复",
+   "ok": true,
+   "detail": "match"
+  },
+  {
+   "id": "F09",
+   "group": "F",
+   "title": "键盘 Enter 切换 chip 选中态",
+   "ok": true,
+   "detail": "after1=['研发', '设计', '市场', '职能'] after2=['研发', '产品', '设计', '市场', '职能']"
+  },
+  {
+   "id": "F10",
+   "group": "F",
+   "title": "Escape 清除筛选恢复默认",
+   "ok": true,
+   "detail": "depts=['研发', '产品', '设计', '市场', '职能'] months=[1, 12]"
+  },
+  {
+   "id": "F11",
+   "group": "F",
+   "title": "漏斗条悬停显示 tooltip（阶段名+人数）",
+   "ok": true,
+   "detail": "{\"hidden\": false, \"txt\": \"投递 · 人数 4000 · 转化 71.8%\"}"
+  },
+  {
+   "id": "F12",
+   "group": "F",
+   "title": "tick 驱动装饰相位（step(1)→条6、step(2)→条4、step(3)→条1）",
+   "ok": true,
+   "detail": "t1=[False, False, False, False, False, True] t3=[False, False, False, True, False, False] t6=[True, False, False, False, False, False]"
+  },
+  {
+   "id": "S01",
+   "group": "S",
+   "title": "全程 0 控制台错误/页面异常/请求失败",
+   "ok": true,
+   "detail": "errors=[]"
+  },
+  {
+   "id": "S02",
+   "group": "S",
+   "title": "零外部网络请求（全部同源）",
+   "ok": true,
+   "detail": "external=[] total=14"
+  },
+  {
+   "id": "S03",
+   "group": "S",
+   "title": "源码无 Math.random/Date.now/new Date/performance.now/crypto 随机",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "id": "S04",
+   "group": "S",
+   "title": "window.__funnel 接口完整（reset/setFilters/step/snapshot）",
+   "ok": true,
+   "detail": "{\"present\": true, \"reset\": \"function\", \"setFilters\": \"function\", \"step\": \"function\", \"snapshot\": \"function\"}"
+  },
+  {
+   "id": "S05",
+   "group": "S",
+   "title": "页面级确定性：同操作序列两次快照逐字节一致",
+   "ok": true,
+   "detail": "len=7153"
+  },
+  {
+   "id": "S06",
+   "group": "S",
+   "title": "file:// 协议离线可运行（双击 index.html）",
+   "ok": true,
+   "detail": "applied=4000"
+  }
+ ]
+}
