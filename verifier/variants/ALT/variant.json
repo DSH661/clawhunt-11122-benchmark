@@ -1,0 +1,13 @@
+{
+ "id": "ALT",
+ "name": "第二套正确实现（闭包/状态对象式引擎，无原型无 class）",
+ "description": "独立重写的确定性内核：闭包 + 状态对象 + map/filter 风格，快照/数值与 FUNNEL_SPEC.md v1.0 完全一致，必须 60/60 全过。",
+ "expected_overall": "PASS",
+ "must_fail": [],
+ "must_pass": [],
+ "patches": [],
+ "files": {
+  "js/engine.js": "engine_alt.js"
+ },
+ "delete": []
+}
