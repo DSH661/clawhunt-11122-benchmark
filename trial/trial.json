@@ -1,0 +1,49 @@
+{
+ "task_id": "11122",
+ "policy_version": "model-trial-v1",
+ "generated_at": "2027-01-01T16:12:00Z",
+ "note": "v1: real scripted trials (empty/partial/full) graded by the official verifier; no independent LLM session trial was run in v1 and this is disclosed honestly.",
+ "runs": [
+  {
+   "id": "empty",
+   "label": "空提交基线（task/starter）",
+   "verified": true,
+   "verifier": "verifier/run_verifier.py --target task/starter --out verifier/starter-report.json",
+   "overall": "FAIL",
+   "passed": 5,
+   "total": 60,
+   "passed_ids": ["V05", "V10", "V13", "S02", "S03"],
+   "groups": {"Q": {"passed": 0, "total": 28}, "V": {"passed": 3, "total": 14}, "F": {"passed": 0, "total": 12}, "S": {"passed": 2, "total": 6}},
+   "report": "verifier/starter-report.json",
+   "log": "logs/verifier-starter.log"
+  },
+  {
+   "id": "partial",
+   "label": "部分实现（判别变体 S1：忽略部门筛选）",
+   "verified": true,
+   "verifier": "verifier/check_discrimination.py --only S1",
+   "overall": "FAIL",
+   "passed": 53,
+   "total": 60,
+   "must_fail_hit": ["Q02", "Q03", "Q08", "Q12", "Q28", "F01"],
+   "report": "verifier/discrimination-report.json",
+   "log": "logs/discrimination.log"
+  },
+  {
+   "id": "full",
+   "label": "完整参考成品（solution/reference）",
+   "verified": true,
+   "verifier": "verifier/run_verifier.py --target solution/reference --out verifier/report.json",
+   "overall": "PASS",
+   "passed": 60,
+   "total": 60,
+   "groups": {"Q": {"passed": 28, "total": 28}, "V": {"passed": 14, "total": 14}, "F": {"passed": 12, "total": 12}, "S": {"passed": 6, "total": 6}},
+   "report": "verifier/report.json",
+   "log": "logs/verifier-reference.log"
+  }
+ ],
+ "independent_model_trial": {
+  "performed": false,
+  "reason": "v1 delivered with scripted empty/partial/full trials, discrimination suite (ALT + S1-S9) and mutation suite (14/14 killed); an isolated independent LLM session trial is deferred to rework if requested."
+ }
+}
