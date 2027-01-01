@@ -1,0 +1,17 @@
+{
+ "id": "S8",
+ "name": "tick 装饰相位失效（无高亮条）",
+ "description": "renderFunnel 不再给 (tick+i)%6==0 的条加 phase-active 类；F12 相位检查失败。",
+ "expected_overall": "FAIL",
+ "must_fail": ["F12"],
+ "must_pass": ["Q15", "V01", "V02", "V03", "S01", "S05"],
+ "patches": [
+  {
+   "file": "js/render.js",
+   "find": "        \"class\": \"bar-shape\" + (((tick + i) % 6 === 0) ? \" phase-active\" : \"\"),",
+   "replace": "        \"class\": \"bar-shape\","
+  }
+ ],
+ "files": {},
+ "delete": []
+}
