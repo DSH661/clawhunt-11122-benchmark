@@ -1,0 +1,17 @@
+{
+ "id": "S5",
+ "name": "渠道对比口径错误（跟随渠道筛选）",
+ "description": "computeSnapshot 的渠道对比基线误用 filters.channel（规格 §2.6 要求忽略渠道筛选，仅按部门+月份口径）。",
+ "expected_overall": "FAIL",
+ "must_fail": ["Q04", "Q06", "Q12", "F03"],
+ "must_pass": ["Q01", "Q02", "Q05", "F01", "F02"],
+ "patches": [
+  {
+   "file": "js/engine.js",
+   "find": "    var base = appliedSet(records, {\n      departments: filters.departments,\n      channel: \"all\",",
+   "replace": "    var base = appliedSet(records, {\n      departments: filters.departments,\n      channel: filters.channel,"
+  }
+ ],
+ "files": {},
+ "delete": []
+}
