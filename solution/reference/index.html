@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TideHR 招聘漏斗数据看板</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1 id="page-title">TideHR 招聘漏斗数据看板</h1>
+    <p class="subtitle">合成招聘数据 · 2025-01 至 2025-12 · 来源：task/data/funnel-data.json（无真实个人信息）</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="kpi-panel" aria-label="关键指标">
+      <div class="kpi-card" id="kpi-applied"><div class="kpi-label">总投递</div><div class="kpi-value" id="kpi-applied-v">—</div></div>
+      <div class="kpi-card" id="kpi-hired"><div class="kpi-label">入职人数</div><div class="kpi-value" id="kpi-hired-v">—</div></div>
+      <div class="kpi-card" id="kpi-overall"><div class="kpi-label">整体转化率</div><div class="kpi-value" id="kpi-overall-v">—</div></div>
+      <div class="kpi-card" id="kpi-active"><div class="kpi-label">活跃候选人</div><div class="kpi-value" id="kpi-active-v">—</div></div>
+    </section>
+
+    <section class="panel" id="filter-panel" aria-label="筛选器">
+      <div class="filter-row" id="dept-row" role="group" aria-label="部门筛选">
+        <span class="filter-label">部门</span>
+        <button type="button" class="dept-chip selected" data-dept="研发">研发</button>
+        <button type="button" class="dept-chip selected" data-dept="产品">产品</button>
+        <button type="button" class="dept-chip selected" data-dept="设计">设计</button>
+        <button type="button" class="dept-chip selected" data-dept="市场">市场</button>
+        <button type="button" class="dept-chip selected" data-dept="职能">职能</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">渠道</span>
+        <select id="channel-select" aria-label="渠道筛选">
+          <option value="all">全部渠道</option>
+          <option value="official">官网</option>
+          <option value="referral">内推</option>
+          <option value="headhunter">猎头</option>
+          <option value="campus">校园</option>
+          <option value="jobboard">招聘平台</option>
+        </select>
+        <span class="filter-label">月份</span>
+        <input type="number" id="month-from" min="1" max="12" value="1" aria-label="起始月份">
+        <span class="month-sep">至</span>
+        <input type="number" id="month-to" min="1" max="12" value="12" aria-label="结束月份">
+        <button type="button" id="btn-reset" aria-label="清除筛选">清除筛选</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel" id="funnel-panel" aria-label="招聘漏斗">
+        <h2 class="panel-title">招聘漏斗</h2>
+        <div id="funnel-box"><svg id="funnel-svg" role="img" aria-label="招聘漏斗图"></svg></div>
+        <div id="tooltip" role="tooltip" hidden></div>
+      </section>
+
+      <section class="panel" id="trend-panel" aria-label="投递与转化趋势">
+        <h2 class="panel-title">按月投递与转化趋势</h2>
+        <div id="trend-box"><svg id="trend-svg" role="img" aria-label="按月趋势图"></svg></div>
+      </section>
+
+      <section class="panel" id="channel-panel" aria-label="渠道对比">
+        <h2 class="panel-title">渠道对比（部门+月份口径）</h2>
+        <div id="channel-box"><svg id="channel-svg" role="img" aria-label="渠道对比图"></svg></div>
+      </section>
+
+      <section class="panel" id="detail-panel" aria-label="候选人明细">
+        <h2 class="panel-title" id="detail-title">投递 明细</h2>
+        <div class="table-wrap">
+          <table id="detail-table">
+            <thead>
+              <tr>
+                <th data-sort="id" class="sortable">ID</th>
+                <th>部门</th>
+                <th>渠道</th>
+                <th data-sort="month" class="sortable">投递月份</th>
+                <th data-sort="stage" class="sortable">阶段</th>
+                <th>结果</th>
+              </tr>
+            </thead>
+            <tbody id="detail-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="detail-note">—</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-foot">TideHR 看板 · 供 AI 训练/评测使用的合成基准题 · 无第三方依赖 · 可离线运行</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
